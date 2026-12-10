@@ -109,7 +109,7 @@
       <div class="log-box" id="autoLog">> Bereit. Warte auf Start...</div>
     </div>
   </div>
-  <script>
+    <script>
     let memory = JSON.parse(localStorage.getItem('nova_memory') || '[]');
     let chatHistory = JSON.parse(localStorage.getItem('nova_chat') || '[]');
     let autoInterval = null;
@@ -266,33 +266,19 @@
 
     async function runAutoCycle() {
       const topic = document.getElementById('autoTopic').value.trim();
-      writeLog('Überlege neues Unterthema...');
+      writeLog('Analysiere & erarbeite neues Wissen...');
       try {
-        const known = memory.slice(-12).join(' | ');
-        const subTopicRaw = await callLLM([{
+        const known = memory.slice(-15).join(' | ');
+        const result = await callLLM([{
           role: 'user',
-          content: `Dein Hauptgebiet ist '${topic}'. Bisher weißt du: ${known}. Nenne mir EIN einziges neues, konkretes deutsches Wikipedia-Stichwort (nur 1 bis 2 Wörter, ohne Satzzeichen!), das du als Nächstes lernen willst.`
+          content: `Du bist eine selbstlernende KI. Dein Auftrag lautet: "${topic}".\nBisher hast du schon gelernt: ${known || 'Noch nichts'}.\n\nErarbeite JETZT einen konkreten, neuen, praxisnahen Wissensbaustein oder Verbesserungsvorschlag (max. 2-3 prägnante Sätze), der direkt auf deinem Auftrag aufbaut und dich schlauer macht. Antworte im Format: [Thema]: Dein neuer Wissensbaustein`
         }]);
-        const subTopic = subTopicRaw.trim().replace(/['".]/g, '');
-        writeLog(`Recherchiere: "${subTopic}"...`);
 
-        const wikiUrl = "https://wikipedia.org" + encodeURIComponent(subTopic);
-        const wikiRes = await fetch(wikiUrl);
-        const wikiData = await wikiRes.json();
-
-        if (wikiData.extract) {
-          const summary = await callLLM([{
-            role: 'user',
-            content: `Fasse diesen Text über '${subTopic}' in 2 kurzen Sätzen als kompaktes Fachwissen zusammen:\n${wikiData.extract}`
-          }]);
-          const entry = `[Fachwissen ${subTopic}]: ${summary.trim()}`;
-          memory.push(entry);
-          localStorage.setItem('nova_memory', JSON.stringify(memory));
-          renderMemory();
-          writeLog(`✅ Gelernt & gespeichert: ${subTopic}`);
-        } else {
-          writeLog(`⚠️ Kein Artikel zu "${subTopic}", nächster Versuch in 60s.`);
-        }
+        const cleanEntry = result.trim();
+        memory.push(cleanEntry);
+        localStorage.setItem('nova_memory', JSON.stringify(memory));
+        renderMemory();
+        writeLog(`✅ Gelernt & gespeichert: ${cleanEntry.substring(0, 55)}...`);
       } catch (e) {
         writeLog('❌ Fehler: ' + e.message);
       }
@@ -300,3 +286,4 @@
   </script>
 </body>
 </html>
+
