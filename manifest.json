@@ -1,0 +1,14 @@
+{
+  "background_color": "#07090f",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "name": "NOVA KI",
+  "orientation": "portrait-primary",
+  "scope": "/NOVA-KI/",
+  "short_name": "NOVA KI",
+  "start_url": "/NOVA-KI/",
+  "theme_color": "#07090f",
+  "id": "nova ki",
+  "description": "Meine persönliche KI",
+  "lang": "de"
+}
