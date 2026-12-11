@@ -604,10 +604,13 @@
       container.scrollTop = container.scrollHeight;
 
       try {
-        const history = chats[currentChatName].slice(-10).map(m => ({
-          role: m.role,
-          content: m.content.replace(/<[^>]*>?/gm, '')
-        }));
+            const history = chats[currentChatName].slice(-10)
+          .filter(m => m && m.content && !String(m.content).startsWith('⚠️'))
+          .map(m => ({
+            role: m.role === 'user' ? 'user' : 'assistant',
+            content: String(m.content).replace(/<[^>]*>?/gm, '')
+          }));
+
 
         let reply = await callLLM(history, true);
         let learnedFact = null;
