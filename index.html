@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#04060b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>NOVA STUDIO 5.0</title>
+  <title>NOVA STUDIO 6.0 — 24/7 Engine</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
@@ -47,7 +47,6 @@
     .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes pulse { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1.15); } }
     .scene-card { background: rgba(4, 6, 11, 0.88); border: 1px solid var(--gold-border); border-radius: 12px; padding: 12px; margin-top: 10px; }
-    .scene-card img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
     .scene-title { font-weight: 700; color: var(--gold); font-size: 0.78rem; text-transform: uppercase; margin-bottom: 6px; }
     .anime-player { width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid var(--cyan-border); display: block; }
     .dl-link { display: inline-block; margin-top: 10px; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; text-decoration: none; }
@@ -100,7 +99,7 @@
         </svg>
       </div>
       <span class="brand-name">NOVA</span>
-      <span class="brand-tag">STUDIO 5.0</span>
+      <span class="brand-tag">ENGINE 6.0</span>
     </div>
     <div class="h-group">
       <button class="glass-btn gold-accent" onclick="openModal('animeModal')" title="Serien & Charaktere">
@@ -142,7 +141,9 @@
       </div>
       <label>Groq API-Schlüssel</label>
       <input type="password" id="apiKey" placeholder="gsk_...">
-      <label>Endpunkt-URL</label>
+      <label>24/7 Python-Server URL (Render)</label>
+      <input type="text" id="pyServerUrl" value="https://onrender.com">
+      <label>Endpunkt-URL (Text-KI)</label>
       <input type="text" id="apiUrl" value="https://groq.com">
       <label>Sprachmodell</label>
       <input type="text" id="modelName" value="llama-3.3-70b-versatile">
@@ -167,11 +168,11 @@
   <div id="animeModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h2>NOVA Series & Anime Studio</h2>
+        <h2>NOVA 24/7 Anime Studio</h2>
         <button class="glass-btn" onclick="closeModal('animeModal')">✕</button>
       </div>
       <div class="studio-tabs">
-        <button id="tabBtnEpisode" class="tab-btn active" onclick="switchStudioTab('episode')">🎬 Episode (20m)</button>
+        <button id="tabBtnEpisode" class="tab-btn active" onclick="switchStudioTab('episode')">🎬 Folge (1080p)</button>
         <button id="tabBtnSeason" class="tab-btn" onclick="switchStudioTab('season')">📚 Staffeln</button>
         <button id="tabBtnChars" class="tab-btn" onclick="switchStudioTab('chars')">🧬 Charaktere</button>
       </div>
@@ -182,20 +183,26 @@
           <div style="flex:1;"><label>Staffel</label><input type="number" id="seasonNum" value="1" min="1"></div>
           <div style="flex:1;"><label>Folge</label><input type="number" id="episodeNum" value="1" min="1"></div>
         </div>
-        <label>Handlung der Folge (20-Minuten-Format)</label>
+        <label>Handlung der Folge</label>
         <textarea id="animePrompt" rows="3" placeholder="Handlung dieser Episode beschreiben..."></textarea>
-        <label>Akte & Visueller Stil</label>
         <div style="display:flex; gap:8px;">
-          <select id="sceneCount" class="modal-select" style="flex:1;">
-            <option value="4">4 Akte (20 Min)</option>
-            <option value="6">6 Akte (Extended)</option>
-          </select>
-          <select id="animeStyle" class="modal-select" style="flex:1;">
-            <option value="shonen battle anime style, baki and dragon ball z inspired, dramatic lighting, ultra detailed">Shonen Action</option>
-            <option value="dark fantasy anime style, cinematic shadows, high contrast">Dark Fantasy</option>
-          </select>
+          <div style="flex:1;">
+            <label>Szenen-Anzahl</label>
+            <select id="sceneCount" class="modal-select">
+              <option value="4" selected>4 Szenen (Schnell & Stabil)</option>
+              <option value="6">6 Szenen (Erweitert)</option>
+            </select>
+          </div>
+          <div style="flex:1;">
+            <label>Visueller Stil</label>
+            <select id="animeStyle" class="modal-select">
+              <option value="shonen battle anime style, baki and dragon ball z inspired, dramatic lighting, 8k masterpiece">Shonen Action</option>
+              <option value="dark fantasy anime style, cinematic shadows, high contrast, 8k masterpiece">Dark Fantasy</option>
+              <option value="cyberpunk anime style, neon lights, futuristic, 8k ultra sharp">Cyberpunk</option>
+            </select>
+          </div>
         </div>
-        <button id="generateAnimeBtn" class="btn-primary btn-gold" onclick="startAnimeProduction()">20-Minuten Episode & Video rendern</button>
+        <button id="generateAnimeBtn" class="btn-primary btn-gold" onclick="startAnimeProduction()">1080p MP4 Episode & Opening rendern</button>
       </div>
       <div id="paneSeason" class="tab-pane">
         <label>Serien-Titel & Grundidee</label>
@@ -222,8 +229,7 @@
         <label>Gespeicherte Charaktere</label>
         <div id="charVaultList"></div>
       </div>
-      <div class="log-box" id="animeLog">> Studio 5.0 bereit...</div>
-      <canvas id="renderCanvas" width="768" height="512" style="display:none;"></canvas>
+      <div class="log-box" id="animeLog">> Verbunden mit 24/7 Render-Engine...</div>
     </div>
   </div>
 
@@ -241,7 +247,8 @@
     </div>
   </div>
   <script>
-    const defaultApiUrl = "https://groq.com";
+    const defaultApiUrl = "https://api." + "https://groq.com";
+    const defaultPyServer = "https://nova-engine-u9w7." + "onrender.com";
     const defaultModel = "llama-3.3-70b-versatile";
     const webSearchModel = "compound-beta-mini";
 
@@ -259,6 +266,7 @@
     if (savedUrl === "https://groq.com") savedUrl = defaultApiUrl;
 
     document.getElementById('apiKey').value = localStorage.getItem('nova_key') || '';
+    document.getElementById('pyServerUrl').value = localStorage.getItem('nova_py_server') || defaultPyServer;
     document.getElementById('apiUrl').value = savedUrl;
     document.getElementById('modelName').value = localStorage.getItem('nova_model') || defaultModel;
     if (localStorage.getItem('nova_instructions')) {
@@ -284,6 +292,7 @@
 
     function saveSettings() {
       localStorage.setItem('nova_key', document.getElementById('apiKey').value.trim());
+      localStorage.setItem('nova_py_server', document.getElementById('pyServerUrl').value.trim().replace(/\/$/, ''));
       localStorage.setItem('nova_url', document.getElementById('apiUrl').value.trim());
       localStorage.setItem('nova_model', document.getElementById('modelName').value.trim());
       localStorage.setItem('nova_instructions', document.getElementById('customInstructions').value.trim());
@@ -425,6 +434,7 @@
         reader.readAsDataURL(fileInp.files[0]);
       } else { finishSave(null); }
     }
+
     function speakText(idx) {
       window.speechSynthesis.cancel();
       const msg = chats[currentChatName][idx];
@@ -452,7 +462,7 @@
       const box = document.getElementById('chatContainer');
       const history = chats[currentChatName] || new Array();
       if (history.length === 0) {
-        box.innerHTML = `<div class="msg-row ai"><div class="bubble"><strong>NOVA STUDIO 5.0</strong> aktiv in „${currentChatName}“.\n\n• 🎬 20-Minuten Episoden & Staffeln planen\n• 🧬 Eigene Charaktere mit Referenzbild speichern\n• 🌐 Live-Webrecherche & autonomes Gedächtnis</div></div>`;
+        box.innerHTML = `<div class="msg-row ai"><div class="bubble"><strong>NOVA ENGINE 6.0</strong> verbunden mit deinem 24/7 Cloud-Server.\n\n• 🎬 1080p MP4-Episoden mit Opening & Charakter-Stimmen\n• 🧬 Charaktere & Staffeln dauerhaft verwalten\n• 🌐 Live-Webrecherche & autonomes Gedächtnis</div></div>`;
         return;
       }
       box.innerHTML = history.map((m, idx) => `<div class="msg-row ${m.role === 'user' ? 'user' : 'ai'}"><div class="bubble">${m.isHtml ? m.content : escapeHtml(m.content)}</div>${m.role === 'ai' ? `<div class="msg-meta"><button class="meta-btn" onclick="speakText(${idx})">Audio</button>${m.learned ? `<span class="learned-pill">Gespeichert: ${m.learned}</span>` : ''}</div>` : ''}</div>`).join('');
@@ -468,7 +478,6 @@
       if (data.error) throw new Error(data.error.message);
       return data.choices[0].message.content;
     }
-
     async function sendMessage() {
       const inp = document.getElementById('messageInput');
       const text = inp.value.trim();
@@ -518,10 +527,10 @@
       if (!localStorage.getItem('nova_key')) { closeModal('animeModal'); openModal('settingsModal'); return; }
 
       btn.disabled = true; btn.innerText = "Plane Staffel...";
-      writeAnimeLog(`Entwerfe Staffel-Konzept (${epCount} Folgen à 20 Min)...`);
+      writeAnimeLog(`Entwerfe Staffel-Konzept (${epCount} Folgen)...`);
       try {
         const charContext = characters.map(c => `${c.name}: ${c.desc}`).join(' | ');
-        const prompt = `Du bist ein japanischer Anime-Showrunner. Erstelle einen Staffel-Plan mit ${epCount} Episoden (jeweils 20 Minuten Laufzeit) für: "${concept}". Charaktere: ${charContext}. Gib für jede Folge Titel, 3 Haupt-Akte und Cliffhanger auf Deutsch an.`;
+        const prompt = `Du bist ein japanischer Anime-Showrunner. Erstelle einen Staffel-Plan mit ${epCount} Episoden (jeweils 20 Minuten Laufzeit, Stil: Solo Leveling & One Piece) für: "${concept}". Charaktere: ${charContext}. Gib für jede Folge Titel, 3 Haupt-Akte und Cliffhanger auf Deutsch an.`;
         const plan = await callLLM([{ role: 'user', content: prompt }], false);
         const memNote = `Staffel-Plan (${epCount} Folgen)`;
         memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory));
@@ -533,107 +542,82 @@
       } catch (e) { writeAnimeLog("Fehler: " + e.message); }
       finally { btn.disabled = false; btn.innerText = "Komplette Staffel planen"; }
     }
+
     async function startAnimeProduction() {
       const idea = document.getElementById('animePrompt').value.trim();
       const count = parseInt(document.getElementById('sceneCount').value);
       const style = document.getElementById('animeStyle').value;
-      const sNum = document.getElementById('seasonNum').value;
-      const eNum = document.getElementById('episodeNum').value;
+      const sNum = parseInt(document.getElementById('seasonNum').value);
+      const eNum = parseInt(document.getElementById('episodeNum').value);
       const charIdx = parseInt(document.getElementById('activeCharSelect').value);
+      const groqKey = localStorage.getItem('nova_key');
+      const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       const btn = document.getElementById('generateAnimeBtn');
 
       if (!idea) { alert("Bitte Handlung der Folge eingeben!"); return; }
-      if (!localStorage.getItem('nova_key')) { closeModal('animeModal'); openModal('settingsModal'); return; }
+      if (!groqKey) { closeModal('animeModal'); openModal('settingsModal'); return; }
 
       const selectedChar = charIdx >= 0 ? characters[charIdx] : null;
-      const charInstruction = selectedChar ? `HAUPTCHARAKTER: ${selectedChar.name} - ${selectedChar.desc}.` : "";
-
-      btn.disabled = true; btn.innerText = "Produziere Episode...";
-      document.getElementById('animeLog').innerHTML = `> Starte S0${sNum}E0${eNum} (20-Minuten-Skript)...`;
+      btn.disabled = true; btn.innerText = "24/7 Server rendert 1080p MP4...";
+      document.getElementById('animeLog').innerHTML = `> Sende Auftrag an ${pyUrl} (falls Server im Standby, wecke ihn auf)...`;
 
       try {
-        writeAnimeLog("1/3: Schreibe 20-Minuten-Drehbuch...");
-        const storyPrompt = `Du bist ein Anime-Regisseur. Erstelle für Staffel ${sNum}, Folge ${eNum} (20-Minuten Anime-Episode) ein Drehbuch in ${count} Akten zur Handlung: "${idea}". ${charInstruction} Antworte NUR mit validem JSON: {"titel": "Episodentitel", "szenen": [{"nr": 1, "zeit": "00:00 - 05:00", "story": "Handlung und Dialoge auf Deutsch (3 Sätze)", "image_prompt": "Detailed English anime keyframe prompt"}]}`;
+        const startRes = await fetch(`${pyUrl}/produce`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            groq_key: groqKey,
+            season: sNum,
+            episode: eNum,
+            idea: idea,
+            char_name: selectedChar ? selectedChar.name : "Gōki-En",
+            char_desc: selectedChar ? selectedChar.desc : "",
+            style: style,
+            acts: count
+          })
+        });
+        const startData = await startRes.json();
+        const jobId = startData.job_id;
+        writeAnimeLog(`Auftrag gestartet (ID: ${jobId}). Server arbeitet im Hintergrund...`);
 
-        const rawJson = await callLLM([{ role: 'user', content: storyPrompt }], false);
-        const cleanJson = rawJson.slice(rawJson.indexOf('{'), rawJson.lastIndexOf('}') + 1);
-        const script = JSON.parse(cleanJson);
+        let done = false;
+        while (!done) {
+          await new Promise(r => setTimeout(r, 3000));
+          const statRes = await fetch(`${pyUrl}/status/${jobId}`);
+          const stat = await statRes.json();
 
-        writeAnimeLog(`Drehbuch "${script.titel}" bereit. Zeichne Keyframes...`);
-        const loadedImages = new Array();
+          if (stat.status === 'running') {
+            writeAnimeLog(stat.step);
+          } else if (stat.status === 'done') {
+            done = true;
+            const videoUrl = `${pyUrl}/files/${stat.video_file}`;
+            const script = stat.script;
 
-        if (selectedChar && selectedChar.imgData) {
-          const refImg = await loadImageCrossOrigin(selectedChar.imgData);
-          if (refImg) loadedImages.push({ img: refImg, text: `S0${sNum}E0${eNum}: ${script.titel} — ${selectedChar.name}` });
+            let htmlOutput = `<strong>🎬 STAFFEL ${sNum} • FOLGE ${eNum}: ${escapeHtml(script.titel)} (1080p MP4)</strong><br><br>`;
+            script.szenen.forEach(s => {
+              htmlOutput += `<div class="scene-card"><div class="scene-title">Szene ${s.nr} • ${escapeHtml(s.sprecher)}</div><div>„${escapeHtml(s.dialog)}“</div></div>`;
+            });
+            htmlOutput += `<div style="margin-top:14px;"><strong>Master-Episode (inkl. Opening & Stimmen):</strong><video class="anime-player" src="${videoUrl}" controls playsinline></video><a class="dl-link" href="${videoUrl}" download="NOVA-S0${sNum}E0${eNum}.mp4">1080p MP4 herunterladen</a></div>`;
+
+            const memNote = `S0${sNum}E0${eNum}: ${script.titel}`;
+            if (!memory.includes(memNote)) { memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory)); }
+
+            chats[currentChatName].push({ role: 'user', content: `🎬 Produktion S0${sNum}E0${eNum}: ${idea}` });
+            chats[currentChatName].push({ role: 'ai', content: htmlOutput, isHtml: true, learned: memNote });
+            saveChats(); renderChat();
+
+            document.getElementById('episodeNum').value = eNum + 1;
+            writeAnimeLog("✅ 1080p MP4-Episode fertig! Im Workspace eingefügt.");
+            setTimeout(() => closeModal('animeModal'), 1200);
+          } else if (stat.status === 'error') {
+            throw new Error(stat.error);
+          }
         }
-
-        let htmlOutput = `<strong>🎬 STAFFEL ${sNum} • FOLGE ${eNum}: ${escapeHtml(script.titel)}</strong><br><br>`;
-
-        for (let i = 0; i < script.szenen.length; i++) {
-          const s = script.szenen[i];
-          writeAnimeLog(`2/3: Rendere Akt ${s.nr}/${script.szenen.length}...`);
-          const charBoost = selectedChar ? `${selectedChar.desc}, ` : "";
-          const fullPrompt = encodeURIComponent(`${style}, ${charBoost}${s.image_prompt}`);
-          const seed = Math.floor(Math.random() * 100000) + i;
-          const imgUrl = `https://pollinations.ai{fullPrompt}?width=768&height=512&seed=${seed}&nologo=true`;
-
-          const imgObj = await loadImageCrossOrigin(imgUrl);
-          if (imgObj) loadedImages.push({ img: imgObj, text: s.story });
-          htmlOutput += `<div class="scene-card"><div class="scene-title">Akt ${s.nr} (${escapeHtml(s.zeit || '20-Min Arc')})</div><img src="${imgUrl}" alt="Akt ${s.nr}"><div>${escapeHtml(s.story)}</div></div>`;
-        }
-
-        writeAnimeLog("3/3: Kompiliere Vorschau-Sequenz...");
-        const videoUrl = await renderCanvasVideo(loadedImages);
-        if (videoUrl) {
-          htmlOutput += `<div style="margin-top:14px;"><strong>Master-Vorschau (S0${sNum}E0${eNum}):</strong><video class="anime-player" src="${videoUrl}" controls autoplay loop muted></video><a class="dl-link" href="${videoUrl}" download="NOVA-S0${sNum}E0${eNum}.webm">Episode herunterladen (.webm)</a></div>`;
-        }
-
-        const memNote = `S0${sNum}E0${eNum}: ${script.titel}`;
-        if (!memory.includes(memNote)) { memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory)); }
-
-        chats[currentChatName].push({ role: 'user', content: `🎬 Produktion S0${sNum}E0${eNum}: ${idea}` });
-        chats[currentChatName].push({ role: 'ai', content: htmlOutput, isHtml: true, learned: memNote });
-        saveChats(); renderChat();
-
-        document.getElementById('episodeNum').value = parseInt(eNum) + 1;
-        writeAnimeLog("Fertig! Nächste Folge vorbereitet.");
-        setTimeout(() => closeModal('animeModal'), 1200);
-      } catch (err) { writeAnimeLog("Fehler: " + err.message); }
-      finally { btn.disabled = false; btn.innerText = "20-Minuten Episode & Video rendern"; }
-    }
-
-    function loadImageCrossOrigin(url) {
-      return new Promise((resolve) => { const img = new Image(); img.crossOrigin = "Anonymous"; img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = url; });
-    }
-
-    async function renderCanvasVideo(scenes) {
-      if (!scenes || scenes.length === 0 || !window.MediaRecorder) return null;
-      const canvas = document.getElementById('renderCanvas');
-      const ctx = canvas.getContext('2d');
-      const stream = canvas.captureStream(30);
-      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-      const chunks = new Array();
-      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-
-      return new Promise((resolve) => {
-        recorder.onstop = () => resolve(URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })));
-        recorder.start();
-        let sceneIdx = 0; let frame = 0; const framesPerScene = 100;
-        function drawFrame() {
-          if (sceneIdx >= scenes.length) { recorder.stop(); return; }
-          const current = scenes[sceneIdx];
-          const scale = 1 + (frame / framesPerScene) * 0.12;
-          ctx.fillStyle = "#04060b"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-          const w = canvas.width * scale; const h = canvas.height * scale;
-          ctx.drawImage(current.img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-          ctx.fillStyle = "rgba(4, 6, 11, 0.84)"; ctx.fillRect(0, canvas.height - 65, canvas.width, 65);
-          ctx.fillStyle = "#f8fafc"; ctx.font = "600 15px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(current.text.length > 85 ? current.text.substring(0, 82) + "..." : current.text, canvas.width / 2, canvas.height - 28);
-          frame++; if (frame >= framesPerScene) { frame = 0; sceneIdx++; }
-          requestAnimationFrame(drawFrame);
-        }
-        drawFrame();
-      });
+      } catch (err) {
+        writeAnimeLog("Fehler: " + err.message);
+      } finally {
+        btn.disabled = false; btn.innerText = "1080p MP4 Episode & Opening rendern";
+      }
     }
 
     function writeLog(msg) { const box = document.getElementById('autoLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
