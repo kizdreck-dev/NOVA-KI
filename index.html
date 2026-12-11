@@ -651,6 +651,17 @@
       document.getElementById('animeLog').innerHTML = `> Sende Auftrag an ${pyUrl}...`;
 
       try {
+                let awake = false;
+        while (!awake) {
+          try {
+            const ping = await fetch(`${pyUrl}/`);
+            if (ping.ok) awake = true;
+          } catch (e) {
+            writeAnimeLog("Wecke Render-Server auf (ca. 15 Sek.)...");
+            await new Promise(r => setTimeout(r, 5000));
+          }
+        }
+
         const startRes = await fetch(`${pyUrl}/produce`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
