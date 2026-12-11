@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>NOVA KI</title>
+  <title>NOVA KI 4.0</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
@@ -13,73 +13,73 @@
       --success: #10b981; --danger: #f43f5e;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; background: radial-gradient(circle at top center, #0f172a 0%, #07090f 70%);
-      color: var(--text); display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
-      padding-bottom: calc(54px + env(safe-area-inset-bottom));
-    }
-    header {
-      display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
-      background: var(--surface); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
-    }
+    body { margin: 0; background: radial-gradient(circle at top center, #0f172a 0%, #07090f 70%); color: var(--text); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--surface); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-group { display: flex; align-items: center; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.8px; }
     .badge-ki { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #050811; font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; font-weight: 800; }
     .icon-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
-    .icon-btn:active { background: rgba(255,255,255,0.1); }
+    .icon-btn.studio { border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
     svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
     .chat-bar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: rgba(10, 14, 26, 0.7); border-bottom: 1px solid var(--border); }
     #chatSelect { flex: 1; background: var(--surface-light); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; font-size: 0.84rem; outline: none; }
     .mini-btn { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-
     #chatContainer { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .msg-row { display: flex; flex-direction: column; max-width: 85%; }
+    .msg-row { display: flex; flex-direction: column; max-width: 88%; }
     .msg-row.user { align-self: flex-end; align-items: flex-end; }
     .msg-row.ai { align-self: flex-start; align-items: flex-start; }
     .bubble { padding: 12px 15px; border-radius: 18px; line-height: 1.5; font-size: 0.94rem; white-space: pre-wrap; word-wrap: break-word; }
-    .user .bubble { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; border-bottom-right-radius: 4px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25); }
+    .user .bubble { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; border-bottom-right-radius: 4px; }
     .ai .bubble { background: var(--surface-light); color: var(--text); border-bottom-left-radius: 4px; border: 1px solid var(--border); }
     .msg-actions { display: flex; gap: 8px; align-items: center; margin-top: 5px; }
-    .speak-btn { background: none; border: none; color: var(--muted); font-size: 0.78rem; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 2px 4px; }
+    .speak-btn { background: none; border: none; color: var(--muted); font-size: 0.78rem; cursor: pointer; padding: 2px 4px; }
     .learned-tag { font-size: 0.72rem; color: var(--success); background: rgba(16, 185, 129, 0.12); padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.25); }
-
+    .scene-card { background: #0b0f19; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 12px; padding: 10px; margin-top: 10px; }
+    .scene-card img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+    .scene-title { font-weight: 700; color: #d8b4fe; font-size: 0.85rem; margin-bottom: 4px; }
+    .anime-player { width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid var(--accent); display: block; }
+    .dl-link { display: inline-block; margin-top: 8px; background: var(--accent); color: #050811; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; text-decoration: none; }
     .input-area { padding: 10px 12px; background: var(--surface); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
     .toggle-pill { background: var(--surface-light); border: 1px solid var(--border); color: var(--muted); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .toggle-pill.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
     .toggle-pill.recording { background: rgba(244, 63, 94, 0.2); border-color: var(--danger); color: var(--danger); }
     #messageInput { flex: 1; background: #0b0f19; border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 20px; font-size: 0.94rem; outline: none; min-width: 0; }
-    #messageInput:focus { border-color: var(--accent); }
     #sendBtn { background: linear-gradient(135deg, #38bdf8, #3b82f6); color: #050811; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #111827; width: 100%; max-width: 440px; border-radius: 20px; padding: 20px; border: 1px solid var(--border); max-height: 85dvh; overflow-y: auto; }
+    .modal { background: #111827; width: 100%; max-width: 460px; border-radius: 20px; padding: 20px; border: 1px solid var(--border); max-height: 88dvh; overflow-y: auto; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-header h2 { margin: 0; font-size: 1.05rem; color: var(--text); }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 12px; margin-bottom: 4px; }
-    input[type="text"], input[type="password"], textarea { width: 100%; background: #07090f; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none; }
+    input[type="text"], input[type="password"], textarea, select.modal-select { width: 100%; background: #07090f; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none; }
     .btn-primary { width: 100%; background: linear-gradient(135deg, #38bdf8, #3b82f6); color: #050811; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; margin-top: 14px; cursor: pointer; }
+    .btn-anime { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; }
     .btn-row { display: flex; gap: 6px; margin-top: 8px; }
     .btn-sec { flex: 1; background: var(--surface-light); color: var(--text); border: 1px solid var(--border); padding: 9px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .btn-danger { background: var(--danger); color: white; }
     .mem-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
     .mem-item { background: #07090f; padding: 8px 10px; border-radius: 8px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 2px solid var(--accent); }
     .mem-del { background: none; border: none; color: var(--danger); font-weight: bold; cursor: pointer; }
-    .log-box { background: #04060b; color: var(--success); font-family: monospace; font-size: 0.78rem; padding: 10px; border-radius: 10px; height: 150px; overflow-y: auto; margin-top: 12px; border: 1px solid var(--border); }
+    .log-box { background: #04060b; color: var(--success); font-family: monospace; font-size: 0.78rem; padding: 10px; border-radius: 10px; height: 140px; overflow-y: auto; margin-top: 12px; border: 1px solid var(--border); }
     .auto-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); position: absolute; top: 6px; right: 6px; }
     .auto-indicator.active { background: var(--success); box-shadow: 0 0 8px var(--success); }
   </style>
 </head>
-  <body>
+<body>
   <header>
     <button class="icon-btn" onclick="openModal('settingsModal')" title="Einstellungen">
       <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
     </button>
-    <div class="brand">NOVA <span class="badge-ki">AI</span></div>
-    <button class="icon-btn" onclick="openModal('autoModal')" title="Autopilot">
-      <span id="autoDot" class="auto-indicator"></span>
-      <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
-    </button>
+    <div class="brand">NOVA <span class="badge-ki">AI 4.0</span></div>
+    <div class="header-group">
+      <button class="icon-btn studio" onclick="openModal('animeModal')" title="Anime & Story Studio">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openModal('autoModal')" title="Autopilot">
+        <span id="autoDot" class="auto-indicator"></span>
+        <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+      </button>
+    </div>
   </header>
 
   <div class="chat-bar">
@@ -97,7 +97,7 @@
     <button id="micBtn" class="toggle-pill" onclick="toggleSpeechInput()" title="Sprache">
       <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
     </button>
-    <input type="text" id="messageInput" placeholder="Frage stellen..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <input type="text" id="messageInput" placeholder="Frage stellen oder /anime Thema..." onkeypress="if(event.key==='Enter') sendMessage()">
     <button id="sendBtn" onclick="sendMessage()">
       <svg viewBox="0 0 24 24" style="stroke:#050811; stroke-width:2.5;"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
     </button>
@@ -114,7 +114,7 @@
       <label>API-URL:</label>
       <input type="text" id="apiUrl" value="https://groq.com">
       <label>Standard-Modell:</label>
-      <input type="text" id="modelName" value="openai/gpt-oss-20b">
+      <input type="text" id="modelName" value="llama-3.3-70b-versatile">
       <label>Custom Instructions:</label>
       <textarea id="customInstructions" rows="2">Du bist NOVA KI, meine persönliche, selbstlernende KI. Nutze mein Langzeit-Gedächtnis, denke eigenständig mit und antworte klar auf Deutsch.</textarea>
       <label>Wissen manuell hinzufügen:</label>
@@ -134,25 +134,50 @@
     </div>
   </div>
 
+  <div id="animeModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🎬 NOVA Anime & Story Studio</h2>
+        <button class="icon-btn" onclick="closeModal('animeModal')">✕</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">NOVA erfindet eine Geschichte, zeichnet jede Szene im Anime-Stil und rendert ein animiertes Video daraus.</p>
+      <label>Story-Idee / Charakter-Konzept:</label>
+      <textarea id="animePrompt" rows="3" placeholder="z.B. Ein extrem muskulöser Albino-Silberrücken mit Zigarre und blauer Blitz-Aura trainiert im Dschungel..."></textarea>
+      <label>Anzahl Szenen:</label>
+      <select id="sceneCount" class="modal-select">
+        <option value="3">3 Szenen (Schnell)</option>
+        <option value="4">4 Szenen (Standard)</option>
+        <option value="5">5 Szenen (Episch)</option>
+      </select>
+      <label>Anime-Stil:</label>
+      <select id="animeStyle" class="modal-select">
+        <option value="shonen battle anime style, baki and dragon ball z inspired, dramatic lighting, ultra detailed">Shonen Action (Baki / DBZ)</option>
+        <option value="dark fantasy anime style, cinematic shadows, high contrast">Dark Fantasy</option>
+        <option value="cyberpunk anime style, neon lights, futuristic">Cyberpunk Anime</option>
+      </select>
+      <button id="generateAnimeBtn" class="btn-primary btn-anime" onclick="startAnimeProduction()">✨ Story & Anime-Video erstellen</button>
+      <div class="log-box" id="animeLog">> Studio bereit. Gib deine Idee ein...</div>
+      <canvas id="renderCanvas" width="768" height="512" style="display:none;"></canvas>
+    </div>
+  </div>
+
   <div id="autoModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
         <h2>Autonomes Weiterlernen</h2>
         <button class="icon-btn" onclick="closeModal('autoModal')">✕</button>
       </div>
-      <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
-        NOVA erarbeitet alle 60 Sekunden selbstständig neue Wissensbausteine und speichert sie dauerhaft ab.
-      </p>
+      <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">NOVA erarbeitet alle 60 Sekunden selbstständig neue Wissensbausteine und speichert sie dauerhaft ab.</p>
       <label>Dein Haupt-Fachgebiet / Auftrag:</label>
       <input type="text" id="autoTopic" placeholder="z.B. Wirtschaft, KI-Entwicklung, Finanzen">
-      <button id="autoToggleBtn" class="btn-primary" onclick="toggleAutopilot()">Autopilot starten</button>
+      <button id="autoToggleBtn" class="btn-primary" onclick="toggleAutopilot()">🚀 Autopilot starten</button>
       <div class="log-box" id="autoLog">> Bereit. Warte auf Start...</div>
     </div>
   </div>
   <script>
     const defaultApiUrl = "https://groq.com";
-    const defaultModel = "openai/gpt-oss-20b";
-    const webSearchModel = "groq/compound-mini";
+    const defaultModel = "llama-3.3-70b-versatile";
+    const webSearchModel = "compound-beta-mini";
 
     let memory = JSON.parse(localStorage.getItem('nova_memory') || '[]');
     let chats = JSON.parse(localStorage.getItem('nova_chats_v3') || '{"Haupt-Chat":[]}');
@@ -163,8 +188,11 @@
     let autoInterval = null;
     let recognition = null;
 
+    let savedUrl = localStorage.getItem('nova_url') || defaultApiUrl;
+    if (savedUrl === "https://groq.com") savedUrl = defaultApiUrl;
+
     document.getElementById('apiKey').value = localStorage.getItem('nova_key') || '';
-    document.getElementById('apiUrl').value = localStorage.getItem('nova_url') || defaultApiUrl;
+    document.getElementById('apiUrl').value = savedUrl;
     document.getElementById('modelName').value = localStorage.getItem('nova_model') || defaultModel;
     if (localStorage.getItem('nova_instructions')) {
       document.getElementById('customInstructions').value = localStorage.getItem('nova_instructions');
@@ -193,9 +221,7 @@
 
     function renderChatSelector() {
       const sel = document.getElementById('chatSelect');
-      sel.innerHTML = Object.keys(chats).map(name =>
-        `<option value="${name}" ${name === currentChatName ? 'selected' : ''}>💬 ${name}</option>`
-      ).join('');
+      sel.innerHTML = Object.keys(chats).map(name => `<option value="${name}" ${name === currentChatName ? 'selected' : ''}>💬 ${name}</option>`).join('');
     }
 
     function switchChat() {
@@ -205,10 +231,10 @@
     }
 
     function newChat() {
-      const name = prompt("Name für den neuen Chat-Ordner (z.B. Wirtschaft, Ideen):");
+      const name = prompt("Name für den neuen Chat-Ordner (z.B. Anime-Projekte, Ideen):");
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
-      if (!chats[cleanName]) chats[cleanName] = [];
+      if (!chats[cleanName]) chats[cleanName] = new Array();
       currentChatName = cleanName;
       saveChats();
       renderChatSelector();
@@ -217,9 +243,8 @@
 
     function deleteCurrentChat() {
       const keys = Object.keys(chats);
-      if (keys.length <= 1) {
-        chats[currentChatName] = [];
-      } else if (confirm(`Chat "${currentChatName}" wirklich löschen?`)) {
+      if (keys.length <= 1) { chats[currentChatName] = new Array(); }
+      else if (confirm(`Chat "${currentChatName}" wirklich löschen?`)) {
         delete chats[currentChatName];
         currentChatName = Object.keys(chats)[0];
       }
@@ -245,18 +270,14 @@
 
     function renderMemory() {
       document.getElementById('memCount').innerText = memory.length;
-      document.getElementById('memoryList').innerHTML = memory.map((m, i) =>
-        `<div class="mem-item"><span>${m}</span><button class="mem-del" onclick="deleteMemory(${i})">✕</button></div>`
-      ).join('');
+      document.getElementById('memoryList').innerHTML = memory.map((m, i) => `<div class="mem-item"><span>${m}</span><button class="mem-del" onclick="deleteMemory(${i})">✕</button></div>`).join('');
     }
+
     async function compressMemory() {
       if (memory.length < 4) { alert("Mindestens 4 Einträge nötig zum Verdichten."); return; }
       if (!localStorage.getItem('nova_key')) return;
       try {
-        const compressed = await callLLM([{
-          role: 'user',
-          content: `Fasse diese gespeicherten Wissenseinträge ohne Informationsverlust zu maximal 5 kompakten Stichpunkten (jeweils 1 Zeile) zusammen:\n${memory.join('\n')}`
-        }], false);
+        const compressed = await callLLM([{ role: 'user', content: `Fasse diese gespeicherten Wissenseinträge ohne Informationsverlust zu maximal 5 kompakten Stichpunkten (jeweils 1 Zeile) zusammen:\n${memory.join('\n')}` }], false);
         const lines = compressed.split('\n').map(l => l.replace(/^[-*•\d.]+\s*/, '').trim()).filter(Boolean);
         if (lines.length > 0) {
           memory = lines;
@@ -297,7 +318,8 @@
       window.speechSynthesis.cancel();
       const msg = chats[currentChatName][idx];
       if (!msg) return;
-      const utter = new SpeechSynthesisUtterance(msg.content);
+      const cleanText = msg.content.replace(/<[^>]*>?/gm, '');
+      const utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = 'de-DE';
       window.speechSynthesis.speak(utter);
     }
@@ -306,12 +328,7 @@
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) { alert("Spracherkennung wird hier leider nicht unterstützt."); return; }
       const btn = document.getElementById('micBtn');
-      if (recognition) {
-        recognition.stop();
-        recognition = null;
-        btn.classList.remove('recording');
-        return;
-      }
+      if (recognition) { recognition.stop(); recognition = null; btn.classList.remove('recording'); return; }
       recognition = new SpeechRec();
       recognition.lang = 'de-DE';
       btn.classList.add('recording');
@@ -325,19 +342,22 @@
       document.getElementById('webBtn').classList.toggle('active', webSearchActive);
     }
 
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
     function renderChat() {
       const box = document.getElementById('chatContainer');
-      const history = chats[currentChatName] || [];
+      const history = chats[currentChatName] || new Array();
       if (history.length === 0) {
-        box.innerHTML = `<div class="msg-row ai"><div class="bubble">NOVA KI 3.0 bereit in "${currentChatName}". Nutze 🌐 für Live-Websuche, 🎤 zum Sprechen oder 🤖 für den Autopiloten.</div></div>`;
+        box.innerHTML = `<div class="msg-row ai"><div class="bubble">NOVA KI 4.0 bereit in "${currentChatName}".\n• 🌐 Live-Websuche\n• 🎬 Anime- & Story-Studio (oben rechts oder per /anime)\n• 🤖 Autonomes Lernen</div></div>`;
         return;
       }
       box.innerHTML = history.map((m, idx) => `
         <div class="msg-row ${m.role === 'user' ? 'user' : 'ai'}">
-          <div class="bubble">${m.content}</div>
+          <div class="bubble">${m.isHtml ? m.content : escapeHtml(m.content)}</div>
           ${m.role === 'ai' ? `<div class="msg-actions"><button class="speak-btn" onclick="speakText(${idx})">🔊 Vorlesen</button>${m.learned ? `<span class="learned-tag">🧠 ${m.learned}</span>` : ''}</div>` : ''}
-        </div>
-      `).join('');
+        </div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -360,34 +380,176 @@
       const text = inp.value.trim();
       if (!text) return;
       if (!localStorage.getItem('nova_key')) { openModal('settingsModal'); return; }
+
+      if (text.toLowerCase().startsWith('/anime ')) {
+        inp.value = '';
+        document.getElementById('animePrompt').value = text.slice(7).trim();
+        openModal('animeModal');
+        startAnimeProduction();
+        return;
+      }
+
       inp.value = '';
       chats[currentChatName].push({ role: 'user', content: text });
       saveChats();
       renderChat();
 
-      const sysPrompt = `${document.getElementById('customInstructions').value}\n\nLANGZEIT-GEDÄCHTNIS:\n${memory.join('\n')}\n\nSELBSTLERN-REGEL: Wenn der Nutzer einen neuen Fakt, ein Ziel oder eine Vorliebe nennt, hänge ans Ende deiner Antwort exakt an: [MERKE: kurzer Fakt]. Sonst weglassen.`;
-      const recent = chats[currentChatName].slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
+      const sysPrompt = `${document.getElementById('customInstructions').value}\n\nLANGZEIT-GEDÄCHTNIS:\n${memory.join('\n')}\n\nSELBSTLERN-REGEL: Wenn der Nutzer einen neuen Fakt, ein Ziel oder eine Vorliebe nennt, hänge ans Ende deiner Antwort exakt an: MERKE_FAKT: kurzer Fakt. Sonst weglassen.`;
+      const recent = chats[currentChatName].slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content.replace(/<[^>]*>?/gm, '') }));
 
       try {
         let reply = await callLLM([{ role: 'system', content: sysPrompt }, ...recent], webSearchActive);
         let learnedFact = null;
-        const match = reply.match(/\[MERKE:\s*(.*?)\]/i);
-        if (match) {
-          learnedFact = match[1].trim();
-          reply = reply.replace(match[0], '').trim();
-          if (!memory.includes(learnedFact)) {
-            memory.push(learnedFact);
-            localStorage.setItem('nova_memory', JSON.stringify(memory));
-          }
+const idxMerke = reply.indexOf('MERKE_FAKT:');
+if (idxMerke !== -1) {
+learnedFact = reply.slice(idxMerke + 11).trim();
+reply = reply.slice(0, idxMerke).trim();
+if (learnedFact && !memory.includes(learnedFact)) {
+memory.push(learnedFact);
+localStorage.setItem('nova_memory', JSON.stringify(memory));
+}
+}
+chats[currentChatName].push({ role: 'ai', content: reply, learned: learnedFact });
+saveChats();
+renderChat();
+} catch (err) {
+chats[currentChatName].push({ role: 'ai', content: 'Fehler: ' + err.message });
+saveChats();
+renderChat();
+}
+    }
+        function writeAnimeLog(msg) {
+      const box = document.getElementById('animeLog');
+      box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function startAnimeProduction() {
+      const idea = document.getElementById('animePrompt').value.trim();
+      const count = parseInt(document.getElementById('sceneCount').value);
+      const style = document.getElementById('animeStyle').value;
+      const btn = document.getElementById('generateAnimeBtn');
+
+      if (!idea) { alert("Bitte beschreibe deine Story- oder Charakter-Idee!"); return; }
+      if (!localStorage.getItem('nova_key')) { closeModal('animeModal'); openModal('settingsModal'); return; }
+
+      btn.disabled = true;
+      btn.innerText = "⏳ Produziere Anime...";
+      document.getElementById('animeLog').innerHTML = `> Starte Produktion für: "${idea.substring(0, 40)}..."`;
+
+      try {
+        writeAnimeLog("1/3: Schreibe Drehbuch & Szenen-Prompts...");
+        const storyPrompt = `Du bist ein Anime-Regisseur. Erfinde basierend auf dieser Idee eine packende Geschichte in genau ${count} Szenen: "${idea}". Antworte AUSSCHLIESSLICH mit validem JSON (ohne Markdown): {"titel": "Epischer Anime Titel", "szenen": [{"nr": 1, "story": "Spannender Erzählertext auf Deutsch (2 Sätze)", "image_prompt": "Detailed English image generation prompt describing the exact character appearance, action pose, and background"}]}`;
+
+        const rawJson = await callLLM([{ role: 'user', content: storyPrompt }], false);
+        const startJson = rawJson.indexOf('{');
+        const endJson = rawJson.lastIndexOf('}');
+        const cleanJson = rawJson.slice(startJson, endJson + 1);
+        const script = JSON.parse(cleanJson);
+
+        writeAnimeLog(`Drehbuch "${script.titel}" erstellt! Zeichne ${script.szenen.length} Anime-Szenen...`);
+        const loadedImages = new Array();
+        let htmlOutput = `<strong>🎬 ANIME-PRODUKTION: ${escapeHtml(script.titel)}</strong><br><br>`;
+
+        for (let i = 0; i < script.szenen.length; i++) {
+          const s = script.szenen[i];
+          writeAnimeLog(`2/3: Zeichne Szene ${s.nr}/${script.szenen.length}...`);
+          const fullPrompt = encodeURIComponent(`${style}, ${s.image_prompt}`);
+          const seed = Math.floor(Math.random() * 100000) + i;
+          const imgUrl = `https://pollinations.ai{fullPrompt}?width=768&height=512&seed=${seed}&nologo=true`;
+
+          const imgObj = await loadImageCrossOrigin(imgUrl);
+          if (imgObj) loadedImages.push({ img: imgObj, text: s.story });
+
+          htmlOutput += `<div class="scene-card"><div class="scene-title">Szene ${s.nr}</div><img src="${imgUrl}" alt="Szene ${s.nr}"><div>${escapeHtml(s.story)}</div></div>`;
         }
-        chats[currentChatName].push({ role: 'ai', content: reply, learned: learnedFact });
+
+        writeAnimeLog("3/3: Rendere animierten Anime-Clip...");
+        const videoUrl = await renderCanvasVideo(loadedImages);
+
+        if (videoUrl) {
+          htmlOutput += `<div style="margin-top:12px;"><strong>🎥 Fertiger Anime-Clip:</strong><video class="anime-player" src="${videoUrl}" controls autoplay loop muted></video><a class="dl-link" href="${videoUrl}" download="nova-anime.webm">⬇️ Video herunterladen (.webm)</a></div>`;
+        }
+
+        const memNote = `Anime erstellt: ${script.titel}`;
+        if (!memory.includes(memNote)) {
+          memory.push(memNote);
+          localStorage.setItem('nova_memory', JSON.stringify(memory));
+        }
+
+        chats[currentChatName].push({ role: 'user', content: `🎬 Anime-Auftrag: ${idea}` });
+        chats[currentChatName].push({ role: 'ai', content: htmlOutput, isHtml: true, learned: memNote });
         saveChats();
         renderChat();
+
+        writeAnimeLog("✅ Produktion abgeschlossen! Im Chat eingefügt.");
+        setTimeout(() => closeModal('animeModal'), 1200);
       } catch (err) {
-        chats[currentChatName].push({ role: 'ai', content: 'Fehler: ' + err.message });
-        saveChats();
-        renderChat();
+        writeAnimeLog("❌ Fehler: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "✨ Story & Anime-Video erstellen";
       }
+    }    function loadImageCrossOrigin(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "Anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function renderCanvasVideo(scenes) {
+      if (!scenes || scenes.length === 0 || !window.MediaRecorder) return null;
+      const canvas = document.getElementById('renderCanvas');
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      const chunks = new Array();
+
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+      return new Promise((resolve) => {
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          resolve(URL.createObjectURL(blob));
+        };
+
+        recorder.start();
+        let sceneIdx = 0;
+        let frame = 0;
+        const framesPerScene = 90;
+
+        function drawFrame() {
+          if (sceneIdx >= scenes.length) { recorder.stop(); return; }
+          const current = scenes[sceneIdx];
+          const progress = frame / framesPerScene;
+          const scale = 1 + progress * 0.12;
+
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          const w = canvas.width * scale;
+          const h = canvas.height * scale;
+          const x = (canvas.width - w) / 2;
+          const y = (canvas.height - h) / 2;
+          ctx.drawImage(current.img, x, y, w, h);
+
+          ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+          ctx.fillRect(0, canvas.height - 65, canvas.width, 65);
+          ctx.fillStyle = "#f1f5f9";
+          ctx.font = "bold 15px sans-serif";
+          ctx.textAlign = "center";
+          const shortText = current.text.length > 85 ? current.text.substring(0, 82) + "..." : current.text;
+          ctx.fillText(shortText, canvas.width / 2, canvas.height - 28);
+
+          frame++;
+          if (frame >= framesPerScene) { frame = 0; sceneIdx++; }
+          requestAnimationFrame(drawFrame);
+        }
+        drawFrame();
+      });
     }
 
     function writeLog(msg) {
