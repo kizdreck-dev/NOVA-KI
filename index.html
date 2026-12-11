@@ -6,199 +6,75 @@
   <meta name="theme-color" content="#04060b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>NOVA AI — Obsidian Edition</title>
+  <title>NOVA STUDIO 5.0</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
-      --bg-void: #04060b;
-      --glass-panel: rgba(10, 15, 28, 0.78);
-      --glass-card: rgba(15, 23, 42, 0.65);
-      --glass-elevated: rgba(23, 33, 58, 0.85);
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.22);
-      --cyan-border: rgba(56, 189, 248, 0.28);
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.14);
-      --gold-border: rgba(251, 191, 36, 0.35);
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --text-muted: #475569;
-      --border: rgba(255, 255, 255, 0.08);
-      --success: #10b981;
-      --danger: #f43f5e;
+      --bg-void: #04060b; --glass-panel: rgba(10, 15, 28, 0.85);
+      --glass-card: rgba(15, 23, 42, 0.72); --glass-elevated: rgba(23, 33, 58, 0.9);
+      --cyan: #38bdf8; --cyan-glow: rgba(56, 189, 248, 0.22); --cyan-border: rgba(56, 189, 248, 0.28);
+      --gold: #fbbf24; --gold-soft: rgba(251, 191, 36, 0.14); --gold-border: rgba(251, 191, 36, 0.35);
+      --text-main: #f8fafc; --text-sub: #94a3b8; --text-muted: #475569;
+      --border: rgba(255, 255, 255, 0.08); --success: #10b981; --danger: #f43f5e;
     }
     * { box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.06) 0%, transparent 40%),
-        #04060b;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      overflow: hidden;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    /* Glass Header mit Kristall-N Logo */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      background: var(--glass-panel);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--cyan-border);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-      z-index: 10;
-    }
+    body { margin: 0; background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 45%), radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.06) 0%, transparent 40%), #04060b; color: var(--text-main); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; background: var(--glass-panel); backdrop-filter: blur(22px); border-bottom: 1px solid var(--cyan-border); z-index: 10; }
     .h-group { display: flex; align-items: center; gap: 10px; }
-    .nova-emblem {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(145deg, rgba(56,189,248,0.16), rgba(251,191,36,0.12));
-      border: 1px solid var(--cyan-border);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2), inset 0 0 8px rgba(251, 191, 36, 0.15);
-    }
-    .brand-name { font-weight: 700; font-size: 1.05rem; letter-spacing: 1.8px; color: var(--text-main); }
-    .brand-tag {
-      font-size: 0.62rem; font-weight: 700; letter-spacing: 1px;
-      color: var(--gold); background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      padding: 2px 7px; border-radius: 6px;
-    }
-
-    .glass-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      width: 38px; height: 38px;
-      border-radius: 11px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-      transition: all 0.2s ease;
-    }
-    .glass-btn:active { background: rgba(56, 189, 248, 0.12); border-color: var(--cyan-border); color: var(--text-main); }
+    .nova-emblem { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, rgba(56,189,248,0.16), rgba(251,191,36,0.12)); border: 1px solid var(--cyan-border); display: flex; align-items: center; justify-content: center; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; letter-spacing: 1.8px; }
+    .brand-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border); padding: 2px 7px; border-radius: 6px; }
+    .glass-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); color: var(--text-sub); width: 38px; height: 38px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
     .glass-btn.gold-accent { color: var(--gold); border-color: var(--gold-border); background: var(--gold-soft); }
     svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* Workspace Leiste */
-    .ws-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 9px 16px;
-      background: rgba(6, 9, 17, 0.75);
-      border-bottom: 1px solid var(--border);
-    }
-    #chatSelect {
-      flex: 1; background: var(--glass-card); color: var(--text-main);
-      border: 1px solid var(--border); padding: 8px 12px;
-      border-radius: 10px; font-size: 0.83rem; font-weight: 500; outline: none;
-    }
-    .ws-pill {
-      background: var(--glass-card); color: var(--text-sub);
-      border: 1px solid var(--border); padding: 8px 12px;
-      border-radius: 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
-    }
+    .ws-bar { display: flex; align-items: center; gap: 8px; padding: 9px 16px; background: rgba(6, 9, 17, 0.75); border-bottom: 1px solid var(--border); }
+    #chatSelect { flex: 1; background: var(--glass-card); color: var(--text-main); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.83rem; outline: none; }
+    .ws-pill { background: var(--glass-card); color: var(--text-sub); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
     .ws-pill.del { color: #fb7185; border-color: rgba(244, 63, 94, 0.22); }
-
-    /* Chatverlauf */
-    #chatContainer {
-      flex: 1; overflow-y: auto; padding: 18px 16px;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .msg-row { display: flex; flex-direction: column; max-width: 87%; animation: slideUp 0.22s ease-out; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #chatContainer { flex: 1; overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 88%; }
     .msg-row.user { align-self: flex-end; align-items: flex-end; }
     .msg-row.ai { align-self: flex-start; align-items: flex-start; }
-
-    .bubble {
-      padding: 13px 16px; border-radius: 16px;
-      line-height: 1.55; font-size: 0.93rem;
-      white-space: pre-wrap; word-wrap: break-word;
-      backdrop-filter: blur(12px);
-    }
-    .user .bubble {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.38));
-      border: 1px solid var(--cyan-border);
-      color: #fff; border-bottom-right-radius: 4px;
-      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
-    }
-    .ai .bubble {
-      background: var(--glass-card);
-      color: var(--text-main);
-      border-bottom-left-radius: 4px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
+    .bubble { padding: 13px 16px; border-radius: 16px; line-height: 1.55; font-size: 0.93rem; white-space: pre-wrap; word-wrap: break-word; }
+    .user .bubble { background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.38)); border: 1px solid var(--cyan-border); color: #fff; border-bottom-right-radius: 4px; }
+    .ai .bubble { background: var(--glass-card); color: var(--text-main); border-bottom-left-radius: 4px; border: 1px solid var(--border); }
     .msg-meta { display: flex; gap: 10px; align-items: center; margin-top: 6px; padding: 0 4px; }
     .meta-btn { background: none; border: none; color: var(--text-muted); font-size: 0.74rem; font-weight: 600; cursor: pointer; }
-    .learned-pill {
-      font-size: 0.7rem; color: var(--gold);
-      background: var(--gold-soft); padding: 2px 8px;
-      border-radius: 6px; border: 1px solid var(--gold-border);
-    }
-
-    /* Thinking Pulse */
+    .learned-pill { font-size: 0.7rem; color: var(--gold); background: var(--gold-soft); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--gold-border); }
     .thinking-dots { display: inline-flex; gap: 5px; align-items: center; padding: 4px 2px; }
-    .thinking-dots span {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
-      animation: pulse 1.2s infinite ease-in-out;
-    }
+    .thinking-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 1.2s infinite ease-in-out; }
     .thinking-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--gold); }
     .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes pulse { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1.15); } }
-    /* Creative Studio Karten */
-    .scene-card { background: rgba(4, 6, 11, 0.85); border: 1px solid var(--gold-border); border-radius: 12px; padding: 12px; margin-top: 10px; }
-    .scene-card img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; border: 1px solid var(--border); }
-    .scene-title { font-weight: 700; color: var(--gold); font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .scene-card { background: rgba(4, 6, 11, 0.88); border: 1px solid var(--gold-border); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .scene-card img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+    .scene-title { font-weight: 700; color: var(--gold); font-size: 0.78rem; text-transform: uppercase; margin-bottom: 6px; }
     .anime-player { width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid var(--cyan-border); display: block; }
     .dl-link { display: inline-block; margin-top: 10px; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; text-decoration: none; }
-
-    /* Eingabe-Dock */
-    .input-dock {
-      padding: 12px 14px;
-      background: var(--glass-panel);
-      backdrop-filter: blur(22px);
-      border-top: 1px solid var(--border);
-      display: flex; gap: 8px; align-items: center;
-    }
-    .dock-pill {
-      background: var(--glass-card); border: 1px solid var(--border);
-      color: var(--text-sub); width: 40px; height: 40px;
-      border-radius: 12px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .studio-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: #04060b; padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
+    .tab-btn { flex: 1; background: transparent; border: none; color: var(--text-sub); padding: 8px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--glass-elevated); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .char-card { display: flex; gap: 10px; background: #04060b; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; align-items: center; }
+    .char-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; border: 1px solid var(--gold-border); flex-shrink: 0; background: #0f172a; }
+    .char-info { flex: 1; min-width: 0; }
+    .char-name { font-weight: 700; font-size: 0.86rem; color: var(--gold); }
+    .char-desc { font-size: 0.75rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .input-dock { padding: 12px 14px; background: var(--glass-panel); border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+    .dock-pill { background: var(--glass-card); border: 1px solid var(--border); color: var(--text-sub); width: 40px; height: 40px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .dock-pill.active { background: var(--cyan-glow); border-color: var(--cyan); color: var(--cyan); }
     .dock-pill.recording { background: rgba(244, 63, 94, 0.2); border-color: var(--danger); color: var(--danger); }
-    #messageInput {
-      flex: 1; background: rgba(4, 6, 11, 0.85); border: 1px solid var(--border);
-      color: var(--text-main); padding: 10px 15px; border-radius: 12px;
-      font-size: 0.92rem; outline: none; min-width: 0;
-    }
-    #messageInput:focus { border-color: var(--cyan-border); }
-    #sendBtn {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #04060b; border: none; width: 40px; height: 40px;
-      border-radius: 12px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
-    }
-
-    /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 4, 9, 0.86); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    #messageInput { flex: 1; background: rgba(4, 6, 11, 0.85); border: 1px solid var(--border); color: var(--text-main); padding: 10px 15px; border-radius: 12px; font-size: 0.92rem; outline: none; min-width: 0; }
+    #sendBtn { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #04060b; border: none; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 4, 9, 0.88); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #090e1a; width: 100%; max-width: 460px; border-radius: 18px; padding: 22px; border: 1px solid var(--cyan-border); max-height: 88dvh; overflow-y: auto; box-shadow: 0 24px 54px rgba(0, 0, 0, 0.75); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .modal-header h2 { margin: 0; font-size: 0.98rem; font-weight: 700; letter-spacing: 0.5px; color: var(--text-main); }
-    label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-sub); margin-top: 14px; margin-bottom: 6px; }
-    input[type="text"], input[type="password"], textarea, select.modal-select { width: 100%; background: #04060b; border: 1px solid var(--border); color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none; }
-    input:focus, textarea:focus { border-color: var(--cyan-border); }
-    .btn-primary { width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: #04060b; border: none; padding: 12px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; margin-top: 16px; cursor: pointer; }
+    .modal { background: #090e1a; width: 100%; max-width: 470px; border-radius: 18px; padding: 20px; border: 1px solid var(--cyan-border); max-height: 90dvh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-header h2 { margin: 0; font-size: 0.98rem; font-weight: 700; }
+    label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--text-sub); margin-top: 12px; margin-bottom: 5px; }
+    input[type="text"], input[type="password"], input[type="number"], textarea, select.modal-select { width: 100%; background: #04060b; border: 1px solid var(--border); color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none; }
+    .btn-primary { width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: #04060b; border: none; padding: 12px; border-radius: 11px; font-weight: 700; font-size: 0.88rem; margin-top: 14px; cursor: pointer; }
     .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #04060b; }
     .btn-row { display: flex; gap: 8px; margin-top: 8px; }
     .btn-sec { flex: 1; background: var(--glass-elevated); color: var(--text-sub); border: 1px solid var(--border); padding: 9px; border-radius: 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
@@ -206,14 +82,15 @@
     .mem-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
     .mem-item { background: #04060b; padding: 9px 12px; border-radius: 8px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 2px solid var(--gold); }
     .mem-del { background: none; border: none; color: var(--danger); font-weight: bold; cursor: pointer; }
-    .log-box { background: #020408; color: var(--cyan); font-family: monospace; font-size: 0.75rem; padding: 12px; border-radius: 10px; height: 140px; overflow-y: auto; margin-top: 14px; border: 1px solid var(--border); line-height: 1.5; }
+    .log-box { background: #020408; color: var(--cyan); font-family: monospace; font-size: 0.75rem; padding: 12px; border-radius: 10px; height: 130px; overflow-y: auto; margin-top: 12px; border: 1px solid var(--border); }
     .auto-indicator { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); position: absolute; top: 7px; right: 7px; }
     .auto-indicator.active { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
   </style>
-</head><body>
+</head>
+<body>
   <header>
     <div class="h-group">
-      <button class="glass-btn" onclick="openModal('settingsModal')" title="Konfiguration & Gedächtnis">
+      <button class="glass-btn" onclick="openModal('settingsModal')" title="Konfiguration">
         <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
       <div class="nova-emblem">
@@ -223,13 +100,13 @@
         </svg>
       </div>
       <span class="brand-name">NOVA</span>
-      <span class="brand-tag">PRO</span>
+      <span class="brand-tag">STUDIO 5.0</span>
     </div>
     <div class="h-group">
-      <button class="glass-btn gold-accent" onclick="openModal('animeModal')" title="Creative & Anime Studio">
+      <button class="glass-btn gold-accent" onclick="openModal('animeModal')" title="Serien & Charaktere">
         <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
       </button>
-      <button class="glass-btn" onclick="openModal('autoModal')" title="Autonomer Wissens-Agent">
+      <button class="glass-btn" onclick="openModal('autoModal')" title="Wissens-Agent">
         <span id="autoDot" class="auto-indicator"></span>
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -245,10 +122,10 @@
   <div id="chatContainer"></div>
 
   <div class="input-dock">
-    <button id="webBtn" class="dock-pill" onclick="toggleWebSearch()" title="Live-Webrecherche">
+    <button id="webBtn" class="dock-pill" onclick="toggleWebSearch()" title="Webrecherche">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
     </button>
-    <button id="micBtn" class="dock-pill" onclick="toggleSpeechInput()" title="Spracheingabe">
+    <button id="micBtn" class="dock-pill" onclick="toggleSpeechInput()" title="Sprache">
       <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
     </button>
     <input type="text" id="messageInput" placeholder="Nachricht senden oder /anime Konzept..." onkeypress="if(event.key==='Enter') sendMessage()">
@@ -273,7 +150,7 @@
       <textarea id="customInstructions" rows="2">Du bist NOVA AI, ein hochpräzises, eigenständig mitdenkendes Assistenzsystem. Nutze das Langzeit-Gedächtnis und antworte strukturiert auf Deutsch.</textarea>
       <label>Wissenseintrag hinzufügen</label>
       <div style="display:flex; gap:6px;">
-        <input type="text" id="manualMemInput" placeholder="Fakt, Regel oder Charakter-Detail...">
+        <input type="text" id="manualMemInput" placeholder="Fakt, Regel oder Story-Detail...">
         <button onclick="addManualMemory()" style="background:var(--gold); color:#04060b; border:none; border-radius:10px; padding:0 15px; font-weight:700;">+</button>
       </div>
       <label>Langzeit-Gedächtnis (<span id="memCount">0</span> Einträge)</label>
@@ -287,32 +164,65 @@
       <button class="btn-primary" onclick="saveSettings()">Konfiguration speichern</button>
     </div>
   </div>
-
   <div id="animeModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h2>NOVA Creative & Anime Studio</h2>
+        <h2>NOVA Series & Anime Studio</h2>
         <button class="glass-btn" onclick="closeModal('animeModal')">✕</button>
       </div>
-      <p style="font-size:0.82rem; color:var(--text-sub); margin-top:0; line-height:1.45;">
-        Generiert ein mehrteiliges Szenen-Skript, illustriert jedes Frame und rendert eine abspielbare Videosequenz.
-      </p>
-      <label>Szenario & Charakterbeschreibung</label>
-      <textarea id="animePrompt" rows="3" placeholder="Beschreibe Charakter, Stil und Handlung..."></textarea>
-      <label>Szenen-Umfang</label>
-      <select id="sceneCount" class="modal-select">
-        <option value="3">3 Szenen (Kompakt)</option>
-        <option value="4">4 Szenen (Standard)</option>
-        <option value="5">5 Szenen (Erweitert)</option>
-      </select>
-      <label>Visueller Stil</label>
-      <select id="animeStyle" class="modal-select">
-        <option value="shonen battle anime style, baki and dragon ball z inspired, dramatic lighting, ultra detailed">Shonen Action (Baki / DBZ)</option>
-        <option value="dark fantasy anime style, cinematic shadows, high contrast">Dark Fantasy</option>
-        <option value="cyberpunk anime style, neon lights, futuristic">Cyberpunk Anime</option>
-      </select>
-      <button id="generateAnimeBtn" class="btn-primary btn-gold" onclick="startAnimeProduction()">Produktion starten</button>
-      <div class="log-box" id="animeLog">> Studio bereit. Warte auf Konzept...</div>
+      <div class="studio-tabs">
+        <button id="tabBtnEpisode" class="tab-btn active" onclick="switchStudioTab('episode')">🎬 Episode (20m)</button>
+        <button id="tabBtnSeason" class="tab-btn" onclick="switchStudioTab('season')">📚 Staffeln</button>
+        <button id="tabBtnChars" class="tab-btn" onclick="switchStudioTab('chars')">🧬 Charaktere</button>
+      </div>
+      <div id="paneEpisode" class="tab-pane active">
+        <label>Hauptcharakter aus Tresor</label>
+        <select id="activeCharSelect" class="modal-select"></select>
+        <div style="display:flex; gap:8px;">
+          <div style="flex:1;"><label>Staffel</label><input type="number" id="seasonNum" value="1" min="1"></div>
+          <div style="flex:1;"><label>Folge</label><input type="number" id="episodeNum" value="1" min="1"></div>
+        </div>
+        <label>Handlung der Folge (20-Minuten-Format)</label>
+        <textarea id="animePrompt" rows="3" placeholder="Handlung dieser Episode beschreiben..."></textarea>
+        <label>Akte & Visueller Stil</label>
+        <div style="display:flex; gap:8px;">
+          <select id="sceneCount" class="modal-select" style="flex:1;">
+            <option value="4">4 Akte (20 Min)</option>
+            <option value="6">6 Akte (Extended)</option>
+          </select>
+          <select id="animeStyle" class="modal-select" style="flex:1;">
+            <option value="shonen battle anime style, baki and dragon ball z inspired, dramatic lighting, ultra detailed">Shonen Action</option>
+            <option value="dark fantasy anime style, cinematic shadows, high contrast">Dark Fantasy</option>
+          </select>
+        </div>
+        <button id="generateAnimeBtn" class="btn-primary btn-gold" onclick="startAnimeProduction()">20-Minuten Episode & Video rendern</button>
+      </div>
+      <div id="paneSeason" class="tab-pane">
+        <label>Serien-Titel & Grundidee</label>
+        <textarea id="seasonConcept" rows="3" placeholder="z.B. Die Chroniken von Gōki-En..."></textarea>
+        <label>Anzahl Episoden in dieser Staffel</label>
+        <select id="seasonEpCount" class="modal-select">
+          <option value="4">4 Folgen (Mini-Arc)</option>
+          <option value="6" selected>6 Folgen (Standard-Staffel)</option>
+          <option value="10">10 Folgen (Große Staffel)</option>
+        </select>
+        <button id="planSeasonBtn" class="btn-primary btn-gold" onclick="generateSeasonArc()">Komplette Staffel planen</button>
+      </div>
+      <div id="paneChars" class="tab-pane">
+        <label>Charakter-Name (z. B. Gōki-En)</label>
+        <input type="text" id="charNameInput" placeholder="Name des Charakters...">
+        <label>Referenzbild hochladen</label>
+        <input type="file" id="charImageFile" accept="image/*" style="font-size:0.8rem; color:var(--text-sub);">
+        <label>Aussehen & Besonderheiten</label>
+        <textarea id="charDescInput" rows="3" placeholder="Fell, Narben, Aura, Zigarre..."></textarea>
+        <div class="btn-row">
+          <button class="btn-sec" style="border-color:var(--cyan-border); color:var(--cyan);" onclick="refineCharacterWithAI()">✨ Mit KI verfeinern</button>
+          <button class="btn-sec" style="background:var(--gold); color:#04060b; border:none;" onclick="saveCharacterProfile()">Speichern</button>
+        </div>
+        <label>Gespeicherte Charaktere</label>
+        <div id="charVaultList"></div>
+      </div>
+      <div class="log-box" id="animeLog">> Studio 5.0 bereit...</div>
       <canvas id="renderCanvas" width="768" height="512" style="display:none;"></canvas>
     </div>
   </div>
@@ -323,11 +233,9 @@
         <h2>Autonomer Wissens-Agent</h2>
         <button class="glass-btn" onclick="closeModal('autoModal')">✕</button>
       </div>
-      <p style="font-size:0.82rem; color:var(--text-sub); margin-top:0; line-height:1.45;">
-        Erarbeitet im 60-Sekunden-Takt eigenständig neue Erkenntnisse zu deinem Fokus-Thema und speichert sie im Gedächtnis.
-      </p>
+      <p style="font-size:0.82rem; color:var(--text-sub); margin-top:0;">Erarbeitet alle 60 Sekunden selbstständig neue Wissensbausteine.</p>
       <label>Fokus-Fachgebiet</label>
-      <input type="text" id="autoTopic" placeholder="z.B. KI-Architektur, Wirtschaft, Storytelling">
+      <input type="text" id="autoTopic" placeholder="z.B. Anime-Storytelling, KI-Entwicklung">
       <button id="autoToggleBtn" class="btn-primary" onclick="toggleAutopilot()">Agent aktivieren</button>
       <div class="log-box" id="autoLog">> System im Standby...</div>
     </div>
@@ -339,6 +247,7 @@
 
     let memory = JSON.parse(localStorage.getItem('nova_memory') || '[]');
     let chats = JSON.parse(localStorage.getItem('nova_chats_v3') || '{"Haupt-Workspace":[]}');
+    let characters = JSON.parse(localStorage.getItem('nova_characters') || '[]');
     let currentChatName = localStorage.getItem('nova_current_chat') || 'Haupt-Workspace';
     if (!chats[currentChatName]) currentChatName = Object.keys(chats)[0] || 'Haupt-Workspace';
 
@@ -360,9 +269,18 @@
     renderChatSelector();
     renderChat();
     renderMemory();
+    renderCharacters();
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); renderMemory(); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); renderMemory(); renderCharacters(); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function switchStudioTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      if (tab === 'episode') { document.getElementById('tabBtnEpisode').classList.add('active'); document.getElementById('paneEpisode').classList.add('active'); }
+      else if (tab === 'season') { document.getElementById('tabBtnSeason').classList.add('active'); document.getElementById('paneSeason').classList.add('active'); }
+      else { document.getElementById('tabBtnChars').classList.add('active'); document.getElementById('paneChars').classList.add('active'); }
+    }
 
     function saveSettings() {
       localStorage.setItem('nova_key', document.getElementById('apiKey').value.trim());
@@ -382,11 +300,7 @@
       sel.innerHTML = Object.keys(chats).map(name => `<option value="${name}" ${name === currentChatName ? 'selected' : ''}>${name}</option>`).join('');
     }
 
-    function switchChat() {
-      currentChatName = document.getElementById('chatSelect').value;
-      saveChats();
-      renderChat();
-    }
+    function switchChat() { currentChatName = document.getElementById('chatSelect').value; saveChats(); renderChat(); }
 
     function newChat() {
       const name = prompt("Name für den neuen Workspace:");
@@ -394,21 +308,14 @@
       const cleanName = name.trim();
       if (!chats[cleanName]) chats[cleanName] = new Array();
       currentChatName = cleanName;
-      saveChats();
-      renderChatSelector();
-      renderChat();
+      saveChats(); renderChatSelector(); renderChat();
     }
 
     function deleteCurrentChat() {
       const keys = Object.keys(chats);
       if (keys.length <= 1) { chats[currentChatName] = new Array(); }
-      else if (confirm(`Workspace "${currentChatName}" wirklich entfernen?`)) {
-        delete chats[currentChatName];
-        currentChatName = Object.keys(chats)[0];
-      }
-      saveChats();
-      renderChatSelector();
-      renderChat();
+      else if (confirm(`Workspace "${currentChatName}" wirklich entfernen?`)) { delete chats[currentChatName]; currentChatName = Object.keys(chats)[0]; }
+      saveChats(); renderChatSelector(); renderChat();
     }
 
     function addManualMemory() {
@@ -416,41 +323,28 @@
       if (!inp.value.trim()) return;
       memory.push(inp.value.trim());
       localStorage.setItem('nova_memory', JSON.stringify(memory));
-      inp.value = '';
-      renderMemory();
+      inp.value = ''; renderMemory();
     }
 
-    function deleteMemory(idx) {
-      memory.splice(idx, 1);
-      localStorage.setItem('nova_memory', JSON.stringify(memory));
-      renderMemory();
-    }
+    function deleteMemory(idx) { memory.splice(idx, 1); localStorage.setItem('nova_memory', JSON.stringify(memory)); renderMemory(); }
 
     function renderMemory() {
       document.getElementById('memCount').innerText = memory.length;
       document.getElementById('memoryList').innerHTML = memory.map((m, i) => `<div class="mem-item"><span>${m}</span><button class="mem-del" onclick="deleteMemory(${i})">✕</button></div>`).join('');
     }
-
     async function compressMemory() {
       if (memory.length < 4) { alert("Mindestens 4 Einträge nötig."); return; }
       if (!localStorage.getItem('nova_key')) return;
       try {
         const compressed = await callLLM([{ role: 'user', content: `Fasse diese gespeicherten Wissenseinträge ohne Informationsverlust zu maximal 5 kompakten Stichpunkten (jeweils 1 Zeile) zusammen:\n${memory.join('\n')}` }], false);
         const lines = compressed.split('\n').map(l => l.replace(/^[-*•\d.]+\s*/, '').trim()).filter(Boolean);
-        if (lines.length > 0) {
-          memory = lines;
-          localStorage.setItem('nova_memory', JSON.stringify(memory));
-          renderMemory();
-        }
+        if (lines.length > 0) { memory = lines; localStorage.setItem('nova_memory', JSON.stringify(memory)); renderMemory(); }
       } catch (e) { alert("Fehler: " + e.message); }
     }
 
     function exportMemory() {
-      const blob = new Blob([JSON.stringify(memory, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "nova-memory-backup.json";
-      a.click();
+      const blob = new Blob([JSON.stringify({ memory, characters }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nova-studio-backup.json"; a.click();
     }
 
     function importMemory(event) {
@@ -460,24 +354,84 @@
       reader.onload = e => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            memory = [...new Set([...memory, ...imported])];
-            localStorage.setItem('nova_memory', JSON.stringify(memory));
-            renderMemory();
-          }
+          if (Array.isArray(imported)) { memory = [...new Set([...memory, ...imported])]; }
+          else if (imported.memory) { memory = [...new Set([...memory, ...imported.memory])]; if (imported.characters) characters = imported.characters; }
+          localStorage.setItem('nova_memory', JSON.stringify(memory));
+          localStorage.setItem('nova_characters', JSON.stringify(characters));
+          renderMemory(); renderCharacters();
         } catch (err) { alert("Ungültige Datei."); }
       };
       reader.readAsText(file);
     }
 
+    function renderCharacters() {
+      const sel = document.getElementById('activeCharSelect');
+      const list = document.getElementById('charVaultList');
+      if (sel) {
+        sel.innerHTML = `<option value="-1">-- Kein fester Charakter --</option>` + characters.map((c, i) => `<option value="${i}">${escapeHtml(c.name)}</option>`).join('');
+      }
+      if (list) {
+        list.innerHTML = characters.map((c, i) => `<div class="char-card">${c.imgData ? `<img class="char-thumb" src="${c.imgData}">` : `<div class="char-thumb"></div>`}<div class="char-info"><div class="char-name">${escapeHtml(c.name)}</div><div class="char-desc">${escapeHtml(c.desc)}</div></div><button class="mem-del" onclick="deleteCharacter(${i})">✕</button></div>`).join('');
+      }
+    }
+
+    function deleteCharacter(idx) { characters.splice(idx, 1); localStorage.setItem('nova_characters', JSON.stringify(characters)); renderCharacters(); }
+
+    async function refineCharacterWithAI() {
+      const name = document.getElementById('charNameInput').value.trim() || "Kämpfer";
+      const desc = document.getElementById('charDescInput').value.trim();
+      if (!desc) { alert("Bitte erst Beschreibung eingeben!"); return; }
+      if (!localStorage.getItem('nova_key')) { openModal('settingsModal'); return; }
+      writeAnimeLog(`Perfektioniere Charakter-Design für ${name}...`);
+      try {
+        const prompt = `Du bist ein japanischer Anime-Character-Designer. Optimiere und verfeinere dieses Charakter-Konzept für "${name}" für konsistente Anime-Szenen (max. 4 Sätze, inklusive englischer Schlüsselbegriffe für den Bildstil): "${desc}"`;
+        const improved = await callLLM([{ role: 'user', content: prompt }], false);
+        document.getElementById('charDescInput').value = improved.trim();
+        writeAnimeLog(`Charakter-Profil für ${name} perfektioniert!`);
+      } catch (e) { writeAnimeLog("Fehler: " + e.message); }
+    }
+
+    function saveCharacterProfile() {
+      const name = document.getElementById('charNameInput').value.trim();
+      const desc = document.getElementById('charDescInput').value.trim();
+      const fileInp = document.getElementById('charImageFile');
+      if (!name || !desc) { alert("Bitte Name und Beschreibung ausfüllen!"); return; }
+
+      const finishSave = (imgBase64) => {
+        characters.push({ name, desc, imgData: imgBase64 || null });
+        try { localStorage.setItem('nova_characters', JSON.stringify(characters)); }
+        catch (err) { characters[characters.length - 1].imgData = null; localStorage.setItem('nova_characters', JSON.stringify(characters)); }
+        document.getElementById('charNameInput').value = '';
+        document.getElementById('charDescInput').value = '';
+        fileInp.value = '';
+        renderCharacters();
+        writeAnimeLog(`Charakter "${name}" gespeichert!`);
+      };
+
+      if (fileInp.files && fileInp.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const maxW = 320;
+            const scale = maxW / img.width;
+            c.width = maxW; c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            finishSave(c.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(fileInp.files[0]);
+      } else { finishSave(null); }
+    }
     function speakText(idx) {
       window.speechSynthesis.cancel();
       const msg = chats[currentChatName][idx];
       if (!msg) return;
       const cleanText = msg.content.replace(/<[^>]*>?/gm, '');
       const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = 'de-DE';
-      window.speechSynthesis.speak(utter);
+      utter.lang = 'de-DE'; window.speechSynthesis.speak(utter);
     }
 
     function toggleSpeechInput() {
@@ -485,35 +439,23 @@
       if (!SpeechRec) { alert("Spracheingabe nicht unterstützt."); return; }
       const btn = document.getElementById('micBtn');
       if (recognition) { recognition.stop(); recognition = null; btn.classList.remove('recording'); return; }
-      recognition = new SpeechRec();
-      recognition.lang = 'de-DE';
-      btn.classList.add('recording');
+      recognition = new SpeechRec(); recognition.lang = 'de-DE'; btn.classList.add('recording');
       recognition.onresult = e => { document.getElementById('messageInput').value = e.results[0][0].transcript; };
       recognition.onend = () => { btn.classList.remove('recording'); recognition = null; };
       recognition.start();
     }
 
-    function toggleWebSearch() {
-      webSearchActive = !webSearchActive;
-      document.getElementById('webBtn').classList.toggle('active', webSearchActive);
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
+    function toggleWebSearch() { webSearchActive = !webSearchActive; document.getElementById('webBtn').classList.toggle('active', webSearchActive); }
+    function escapeHtml(str) { return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     function renderChat() {
       const box = document.getElementById('chatContainer');
       const history = chats[currentChatName] || new Array();
       if (history.length === 0) {
-        box.innerHTML = `<div class="msg-row ai"><div class="bubble"><strong>NOVA PRO</strong> bereit in „${currentChatName}“.\n\n• Live-Webrecherche über das Globus-Symbol\n• Creative & Anime Studio über das goldene Film-Icon oder /anime\n• Autonomes Langzeit-Gedächtnis aktiv</div></div>`;
+        box.innerHTML = `<div class="msg-row ai"><div class="bubble"><strong>NOVA STUDIO 5.0</strong> aktiv in „${currentChatName}“.\n\n• 🎬 20-Minuten Episoden & Staffeln planen\n• 🧬 Eigene Charaktere mit Referenzbild speichern\n• 🌐 Live-Webrecherche & autonomes Gedächtnis</div></div>`;
         return;
       }
-      box.innerHTML = history.map((m, idx) => `
-        <div class="msg-row ${m.role === 'user' ? 'user' : 'ai'}">
-          <div class="bubble">${m.isHtml ? m.content : escapeHtml(m.content)}</div>
-          ${m.role === 'ai' ? `<div class="msg-meta"><button class="meta-btn" onclick="speakText(${idx})">Audio</button>${m.learned ? `<span class="learned-pill">Gespeichert: ${m.learned}</span>` : ''}</div>` : ''}
-        </div>`).join('');
+      box.innerHTML = history.map((m, idx) => `<div class="msg-row ${m.role === 'user' ? 'user' : 'ai'}"><div class="bubble">${m.isHtml ? m.content : escapeHtml(m.content)}</div>${m.role === 'ai' ? `<div class="msg-meta"><button class="meta-btn" onclick="speakText(${idx})">Audio</button>${m.learned ? `<span class="learned-pill">Gespeichert: ${m.learned}</span>` : ''}</div>` : ''}</div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -521,11 +463,7 @@
       const key = localStorage.getItem('nova_key');
       const url = localStorage.getItem('nova_url') || defaultApiUrl;
       const model = useWeb ? webSearchModel : (localStorage.getItem('nova_model') || defaultModel);
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, messages })
-      });
+      const res = await fetch(url, { method: 'POST', headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages }) });
       const data = await res.json();
       if (data.error) throw new Error(data.error.message);
       return data.choices[0].message.content;
@@ -538,129 +476,134 @@
       if (!localStorage.getItem('nova_key')) { openModal('settingsModal'); return; }
 
       if (text.toLowerCase().startsWith('/anime ')) {
-        inp.value = '';
-        document.getElementById('animePrompt').value = text.slice(7).trim();
-        openModal('animeModal');
-        startAnimeProduction();
-        return;
+        inp.value = ''; document.getElementById('animePrompt').value = text.slice(7).trim();
+        openModal('animeModal'); switchStudioTab('episode'); startAnimeProduction(); return;
       }
 
       inp.value = '';
       chats[currentChatName].push({ role: 'user', content: text });
-      saveChats();
-      renderChat();
+      saveChats(); renderChat();
 
       const box = document.getElementById('chatContainer');
       const loader = document.createElement('div');
       loader.className = 'msg-row ai';
       loader.innerHTML = '<div class="bubble"><div class="thinking-dots"><span></span><span></span><span></span></div></div>';
-      box.appendChild(loader);
-      box.scrollTop = box.scrollHeight;
+      box.appendChild(loader); box.scrollTop = box.scrollHeight;
 
-      const sysPrompt = `${document.getElementById('customInstructions').value}\n\nLANGZEIT-GEDÄCHTNIS:\n${memory.join('\n')}\n\nSELBSTLERN-REGEL: Wenn der Nutzer einen neuen Fakt, ein Ziel oder eine Vorliebe nennt, hänge ans Ende deiner Antwort exakt an: MERKE_FAKT: kurzer Fakt. Sonst weglassen.`;
-const recent = chats[currentChatName].slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content.replace(/<[^>]*>?/gm, '') }));
-try {
-let reply = await callLLM([{ role: 'system', content: sysPrompt }, ...recent], webSearchActive);
-let learnedFact = null;
-const idxMerke = reply.indexOf('MERKE_FAKT:');
-if (idxMerke !== -1) {
-learnedFact = reply.slice(idxMerke + 11).trim();
-reply = reply.slice(0, idxMerke).trim();
-if (learnedFact && !memory.includes(learnedFact)) {
-memory.push(learnedFact);
-localStorage.setItem('nova_memory', JSON.stringify(memory));
-}
-}
-chats[currentChatName].push({ role: 'ai', content: reply, learned: learnedFact });
-saveChats();
-renderChat();
-} catch (err) {
-chats[currentChatName].push({ role: 'ai', content: 'Systemfehler: ' + err.message });
-saveChats();
-renderChat();
-}
-    }
-        function writeAnimeLog(msg) {
-      const box = document.getElementById('animeLog');
-      box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
-      box.scrollTop = box.scrollHeight;
+      const charContext = characters.map(c => `${c.name}: ${c.desc}`).join('\n');
+      const sysPrompt = `${document.getElementById('customInstructions').value}\n\nCHARAKTER-ARCHIV:\n${charContext}\n\nLANGZEIT-GEDÄCHTNIS:\n${memory.join('\n')}\n\nSELBSTLERN-REGEL: Wenn der Nutzer einen neuen Fakt nennt, hänge ans Ende exakt an: MERKE_FAKT: kurzer Fakt. Sonst weglassen.`;
+      const recent = chats[currentChatName].slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content.replace(/<[^>]*>?/gm, '') }));
+
+      try {
+        let reply = await callLLM([{ role: 'system', content: sysPrompt }, ...recent], webSearchActive);
+        let learnedFact = null;
+        const idxMerke = reply.indexOf('MERKE_FAKT:');
+        if (idxMerke !== -1) {
+          learnedFact = reply.slice(idxMerke + 11).trim();
+          reply = reply.slice(0, idxMerke).trim();
+          if (learnedFact && !memory.includes(learnedFact)) { memory.push(learnedFact); localStorage.setItem('nova_memory', JSON.stringify(memory)); }
+        }
+        chats[currentChatName].push({ role: 'ai', content: reply, learned: learnedFact });
+        saveChats(); renderChat();
+      } catch (err) { chats[currentChatName].push({ role: 'ai', content: 'Systemfehler: ' + err.message }); saveChats(); renderChat(); }
     }
 
+    function writeAnimeLog(msg) { const box = document.getElementById('animeLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
+
+    async function generateSeasonArc() {
+      const concept = document.getElementById('seasonConcept').value.trim();
+      const epCount = document.getElementById('seasonEpCount').value;
+      const btn = document.getElementById('planSeasonBtn');
+      if (!concept) { alert("Bitte Serien-Idee eingeben!"); return; }
+      if (!localStorage.getItem('nova_key')) { closeModal('animeModal'); openModal('settingsModal'); return; }
+
+      btn.disabled = true; btn.innerText = "Plane Staffel...";
+      writeAnimeLog(`Entwerfe Staffel-Konzept (${epCount} Folgen à 20 Min)...`);
+      try {
+        const charContext = characters.map(c => `${c.name}: ${c.desc}`).join(' | ');
+        const prompt = `Du bist ein japanischer Anime-Showrunner. Erstelle einen Staffel-Plan mit ${epCount} Episoden (jeweils 20 Minuten Laufzeit) für: "${concept}". Charaktere: ${charContext}. Gib für jede Folge Titel, 3 Haupt-Akte und Cliffhanger auf Deutsch an.`;
+        const plan = await callLLM([{ role: 'user', content: prompt }], false);
+        const memNote = `Staffel-Plan (${epCount} Folgen)`;
+        memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory));
+        chats[currentChatName].push({ role: 'user', content: `📚 Staffel-Planung (${epCount} Folgen): ${concept}` });
+        chats[currentChatName].push({ role: 'ai', content: plan, learned: memNote });
+        saveChats(); renderChat();
+        writeAnimeLog("Staffel-Plan im Workspace gespeichert!");
+        setTimeout(() => closeModal('animeModal'), 1000);
+      } catch (e) { writeAnimeLog("Fehler: " + e.message); }
+      finally { btn.disabled = false; btn.innerText = "Komplette Staffel planen"; }
+    }
     async function startAnimeProduction() {
       const idea = document.getElementById('animePrompt').value.trim();
       const count = parseInt(document.getElementById('sceneCount').value);
       const style = document.getElementById('animeStyle').value;
+      const sNum = document.getElementById('seasonNum').value;
+      const eNum = document.getElementById('episodeNum').value;
+      const charIdx = parseInt(document.getElementById('activeCharSelect').value);
       const btn = document.getElementById('generateAnimeBtn');
 
-      if (!idea) { alert("Bitte beschreibe dein Szenario!"); return; }
+      if (!idea) { alert("Bitte Handlung der Folge eingeben!"); return; }
       if (!localStorage.getItem('nova_key')) { closeModal('animeModal'); openModal('settingsModal'); return; }
 
-      btn.disabled = true;
-      btn.innerText = "Produktion läuft...";
-      document.getElementById('animeLog').innerHTML = `> Initialisiere Pipeline für: "${idea.substring(0, 40)}..."`;
+      const selectedChar = charIdx >= 0 ? characters[charIdx] : null;
+      const charInstruction = selectedChar ? `HAUPTCHARAKTER: ${selectedChar.name} - ${selectedChar.desc}.` : "";
+
+      btn.disabled = true; btn.innerText = "Produziere Episode...";
+      document.getElementById('animeLog').innerHTML = `> Starte S0${sNum}E0${eNum} (20-Minuten-Skript)...`;
 
       try {
-        writeAnimeLog("1/3: Erstelle Szenen-Skript & Bild-Prompts...");
-        const storyPrompt = `Du bist ein Anime-Regisseur. Erfinde basierend auf dieser Idee eine packende Geschichte in genau ${count} Szenen: "${idea}". Antworte AUSSCHLIESSLICH mit validem JSON (ohne Markdown): {"titel": "Epischer Anime Titel", "szenen": [{"nr": 1, "story": "Spannender Erzählertext auf Deutsch (2 Sätze)", "image_prompt": "Detailed English image generation prompt describing the exact character appearance, action pose, and background"}]}`;
+        writeAnimeLog("1/3: Schreibe 20-Minuten-Drehbuch...");
+        const storyPrompt = `Du bist ein Anime-Regisseur. Erstelle für Staffel ${sNum}, Folge ${eNum} (20-Minuten Anime-Episode) ein Drehbuch in ${count} Akten zur Handlung: "${idea}". ${charInstruction} Antworte NUR mit validem JSON: {"titel": "Episodentitel", "szenen": [{"nr": 1, "zeit": "00:00 - 05:00", "story": "Handlung und Dialoge auf Deutsch (3 Sätze)", "image_prompt": "Detailed English anime keyframe prompt"}]}`;
 
         const rawJson = await callLLM([{ role: 'user', content: storyPrompt }], false);
-        const startJson = rawJson.indexOf('{');
-        const endJson = rawJson.lastIndexOf('}');
-        const cleanJson = rawJson.slice(startJson, endJson + 1);
+        const cleanJson = rawJson.slice(rawJson.indexOf('{'), rawJson.lastIndexOf('}') + 1);
         const script = JSON.parse(cleanJson);
 
-        writeAnimeLog(`Skript "${script.titel}" bereit. Generiere ${script.szenen.length} Frames...`);
+        writeAnimeLog(`Drehbuch "${script.titel}" bereit. Zeichne Keyframes...`);
         const loadedImages = new Array();
-        let htmlOutput = `<strong>CREATIVE PRODUKTION: ${escapeHtml(script.titel)}</strong><br><br>`;
+
+        if (selectedChar && selectedChar.imgData) {
+          const refImg = await loadImageCrossOrigin(selectedChar.imgData);
+          if (refImg) loadedImages.push({ img: refImg, text: `S0${sNum}E0${eNum}: ${script.titel} — ${selectedChar.name}` });
+        }
+
+        let htmlOutput = `<strong>🎬 STAFFEL ${sNum} • FOLGE ${eNum}: ${escapeHtml(script.titel)}</strong><br><br>`;
 
         for (let i = 0; i < script.szenen.length; i++) {
           const s = script.szenen[i];
-          writeAnimeLog(`2/3: Rendere Frame ${s.nr}/${script.szenen.length}...`);
-          const fullPrompt = encodeURIComponent(`${style}, ${s.image_prompt}`);
+          writeAnimeLog(`2/3: Rendere Akt ${s.nr}/${script.szenen.length}...`);
+          const charBoost = selectedChar ? `${selectedChar.desc}, ` : "";
+          const fullPrompt = encodeURIComponent(`${style}, ${charBoost}${s.image_prompt}`);
           const seed = Math.floor(Math.random() * 100000) + i;
           const imgUrl = `https://pollinations.ai{fullPrompt}?width=768&height=512&seed=${seed}&nologo=true`;
 
           const imgObj = await loadImageCrossOrigin(imgUrl);
           if (imgObj) loadedImages.push({ img: imgObj, text: s.story });
-
-          htmlOutput += `<div class="scene-card"><div class="scene-title">Szene ${s.nr}</div><img src="${imgUrl}" alt="Szene ${s.nr}"><div>${escapeHtml(s.story)}</div></div>`;
+          htmlOutput += `<div class="scene-card"><div class="scene-title">Akt ${s.nr} (${escapeHtml(s.zeit || '20-Min Arc')})</div><img src="${imgUrl}" alt="Akt ${s.nr}"><div>${escapeHtml(s.story)}</div></div>`;
         }
 
-        writeAnimeLog("3/3: Kompiliere Videosequenz...");
+        writeAnimeLog("3/3: Kompiliere Vorschau-Sequenz...");
         const videoUrl = await renderCanvasVideo(loadedImages);
-
         if (videoUrl) {
-          htmlOutput += `<div style="margin-top:14px;"><strong>Master-Sequenz:</strong><video class="anime-player" src="${videoUrl}" controls autoplay loop muted></video><a class="dl-link" href="${videoUrl}" download="nova-production.webm">Sequenz herunterladen (.webm)</a></div>`;
+          htmlOutput += `<div style="margin-top:14px;"><strong>Master-Vorschau (S0${sNum}E0${eNum}):</strong><video class="anime-player" src="${videoUrl}" controls autoplay loop muted></video><a class="dl-link" href="${videoUrl}" download="NOVA-S0${sNum}E0${eNum}.webm">Episode herunterladen (.webm)</a></div>`;
         }
 
-        const memNote = `Produktion: ${script.titel}`;
-        if (!memory.includes(memNote)) {
-          memory.push(memNote);
-          localStorage.setItem('nova_memory', JSON.stringify(memory));
-        }
+        const memNote = `S0${sNum}E0${eNum}: ${script.titel}`;
+        if (!memory.includes(memNote)) { memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory)); }
 
-        chats[currentChatName].push({ role: 'user', content: `Studio-Auftrag: ${idea}` });
+        chats[currentChatName].push({ role: 'user', content: `🎬 Produktion S0${sNum}E0${eNum}: ${idea}` });
         chats[currentChatName].push({ role: 'ai', content: htmlOutput, isHtml: true, learned: memNote });
-        saveChats();
-        renderChat();
+        saveChats(); renderChat();
 
-        writeAnimeLog("Abgeschlossen. Im Workspace eingefügt.");
+        document.getElementById('episodeNum').value = parseInt(eNum) + 1;
+        writeAnimeLog("Fertig! Nächste Folge vorbereitet.");
         setTimeout(() => closeModal('animeModal'), 1200);
-      } catch (err) {
-        writeAnimeLog("Fehler: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Produktion starten";
-      }
+      } catch (err) { writeAnimeLog("Fehler: " + err.message); }
+      finally { btn.disabled = false; btn.innerText = "20-Minuten Episode & Video rendern"; }
     }
+
     function loadImageCrossOrigin(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = "Anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
+      return new Promise((resolve) => { const img = new Image(); img.crossOrigin = "Anonymous"; img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = url; });
     }
 
     async function renderCanvasVideo(scenes) {
@@ -670,104 +613,54 @@ renderChat();
       const stream = canvas.captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
       const chunks = new Array();
-
       recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
 
       return new Promise((resolve) => {
-        recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: 'video/webm' });
-          resolve(URL.createObjectURL(blob));
-        };
-
+        recorder.onstop = () => resolve(URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })));
         recorder.start();
-        let sceneIdx = 0;
-        let frame = 0;
-        const framesPerScene = 90;
-
+        let sceneIdx = 0; let frame = 0; const framesPerScene = 100;
         function drawFrame() {
           if (sceneIdx >= scenes.length) { recorder.stop(); return; }
           const current = scenes[sceneIdx];
-          const progress = frame / framesPerScene;
-          const scale = 1 + progress * 0.12;
-
-          ctx.fillStyle = "#04060b";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          const w = canvas.width * scale;
-          const h = canvas.height * scale;
-          const x = (canvas.width - w) / 2;
-          const y = (canvas.height - h) / 2;
-          ctx.drawImage(current.img, x, y, w, h);
-
-          ctx.fillStyle = "rgba(4, 6, 11, 0.82)";
-          ctx.fillRect(0, canvas.height - 65, canvas.width, 65);
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "600 15px sans-serif";
-          ctx.textAlign = "center";
-          const shortText = current.text.length > 85 ? current.text.substring(0, 82) + "..." : current.text;
-          ctx.fillText(shortText, canvas.width / 2, canvas.height - 28);
-
-          frame++;
-          if (frame >= framesPerScene) { frame = 0; sceneIdx++; }
+          const scale = 1 + (frame / framesPerScene) * 0.12;
+          ctx.fillStyle = "#04060b"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const w = canvas.width * scale; const h = canvas.height * scale;
+          ctx.drawImage(current.img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+          ctx.fillStyle = "rgba(4, 6, 11, 0.84)"; ctx.fillRect(0, canvas.height - 65, canvas.width, 65);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "600 15px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(current.text.length > 85 ? current.text.substring(0, 82) + "..." : current.text, canvas.width / 2, canvas.height - 28);
+          frame++; if (frame >= framesPerScene) { frame = 0; sceneIdx++; }
           requestAnimationFrame(drawFrame);
         }
         drawFrame();
       });
     }
 
-    function writeLog(msg) {
-      const box = document.getElementById('autoLog');
-      box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
-      box.scrollTop = box.scrollHeight;
-    }
+    function writeLog(msg) { const box = document.getElementById('autoLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
 
     function toggleAutopilot() {
-      const btn = document.getElementById('autoToggleBtn');
-      const dot = document.getElementById('autoDot');
-      const topic = document.getElementById('autoTopic').value.trim();
+      const btn = document.getElementById('autoToggleBtn'); const dot = document.getElementById('autoDot'); const topic = document.getElementById('autoTopic').value.trim();
       if (!localStorage.getItem('nova_key')) { closeModal('autoModal'); openModal('settingsModal'); return; }
-      if (autoInterval) {
-        clearInterval(autoInterval);
-        autoInterval = null;
-        btn.innerText = 'Agent aktivieren';
-        btn.classList.remove('btn-danger');
-        dot.classList.remove('active');
-        writeLog('Agent pausiert.');
-      } else {
-        if (!topic) { alert('Bitte ein Fokus-Fachgebiet eingeben!'); return; }
-        localStorage.setItem('nova_auto_topic', topic);
-        btn.innerText = 'Agent stoppen';
-        btn.classList.add('btn-danger');
-        dot.classList.add('active');
-        writeLog(`Agent aktiv für: ${topic}`);
-        runAutoCycle();
-        autoInterval = setInterval(runAutoCycle, 60000);
+      if (autoInterval) { clearInterval(autoInterval); autoInterval = null; btn.innerText = 'Agent aktivieren'; btn.classList.remove('btn-danger'); dot.classList.remove('active'); writeLog('Agent pausiert.'); }
+      else {
+        if (!topic) { alert('Bitte Fachgebiet eingeben!'); return; }
+        localStorage.setItem('nova_auto_topic', topic); btn.innerText = 'Agent stoppen'; btn.classList.add('btn-danger'); dot.classList.add('active');
+        writeLog(`Agent aktiv: ${topic}`); runAutoCycle(); autoInterval = setInterval(runAutoCycle, 60000);
       }
     }
 
     async function runAutoCycle() {
       const topic = document.getElementById('autoTopic').value.trim();
-      writeLog('Analysiere neuen Wissensbaustein...');
+      writeLog('Analysiere Wissensbaustein...');
       try {
         const known = memory.slice(-15).join(' | ');
-        const result = await callLLM([{
-          role: 'user',
-          content: `Du bist eine selbstlernende KI. Auftrag: "${topic}".\nBisher gelernt: ${known || 'Noch nichts'}.\nErarbeite JETZT einen neuen, praxisnahen Wissensbaustein oder Verbesserungsvorschlag (max. 2-3 Sätze). Format: [Thema]: Wissensbaustein`
-        }], false);
-        const cleanEntry = result.trim();
-        memory.push(cleanEntry);
-        localStorage.setItem('nova_memory', JSON.stringify(memory));
-        renderMemory();
-        writeLog(`Gespeichert: ${cleanEntry.substring(0, 50)}...`);
-      } catch (e) {
-        writeLog('Fehler: ' + e.message);
-      }
+        const result = await callLLM([{ role: 'user', content: `Du bist eine selbstlernende KI. Auftrag: "${topic}". Bisher gelernt: ${known || 'Nichts'}. Erarbeite JETZT einen neuen Wissensbaustein (max. 2 Sätze). Format: [Thema]: Wissensbaustein` }], false);
+        memory.push(result.trim()); localStorage.setItem('nova_memory', JSON.stringify(memory)); renderMemory();
+        writeLog(`Gespeichert: ${result.trim().substring(0, 50)}...`);
+      } catch (e) { writeLog('Fehler: ' + e.message); }
     }
-  </script>
 
-  <script>
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
 </body>
 </html>
-
