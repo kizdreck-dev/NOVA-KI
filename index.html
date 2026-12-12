@@ -575,27 +575,24 @@
         writeAnimeLog("🌙 Nacht-Autopilot aktiv! Du kannst das Handy jetzt weglegen. Tippe morgens auf 'Fertige Folgen abrufen'.");
       } catch (e) { writeAnimeLog("Fehler: " + e.message); }
     }
-
     async function syncNightEpisodes() {
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
-      writeAnimeLog("Prüfe fertig produzierte Folgen vom Server...");
+      writeAnimeLog("Prüfe fertige Webtoon-Kapitel vom Server...");
       try {
         const res = await fetch(`${pyUrl}/night/episodes`);
         const data = await res.json();
-        writeAnimeLog(`Server-Status: ${data.state.current} (${data.episodes.length} Folgen bereit)`);
+        writeAnimeLog(`Server-Status: ${data.state.current} (${data.episodes.length} Kapitel bereit)`);
         if (data.episodes.length === 0) return;
 
         let added = 0;
         data.episodes.forEach(ep => {
           const marker = `S0${ep.season}E0${ep.episode}: ${ep.titel}`;
-          if (!memory.includes(marker)) {
-            const videoUrl = `${pyUrl}/files/${ep.video_file}`;
-            let html = `<strong>🌙 AUTO-PRODUKTION • STAFFEL ${ep.season} FOLGE ${ep.episode}: ${escapeHtml(ep.titel)}</strong><br><br>`;
-            ep.script.szenen.forEach(s => {
-              html += `<div class="scene-card"><div class="scene-title">Szene ${s.nr} • ${escapeHtml(s.sprecher)}</div><div>„${escapeHtml(s.dialog)}“</div></div>`;
+          if (!memory.includes(marker) && ep.panels) {
+            let html = `<strong>📖 WEBTOON • STAFFEL ${ep.season} KAPITEL ${ep.episode}: ${escapeHtml(ep.titel)}</strong><br>`;
+            if (ep.cover_file) html += `<img class="anime-player" src="${pyUrl}/files/${ep.cover_file}">`;
+            ep.panels.forEach(p => {
+              html += `<div class="scene-card" style="${p.kampf ? 'border-color:var(--gold);' : ''}"><div class="scene-title">Panel ${p.nr} • ${escapeHtml(p.sprecher)}</div><img class="anime-player" src="${pyUrl}/files/${p.img_file}"><div style="margin-top:8px; font-weight:600;">„${escapeHtml(p.dialog)}“</div><audio controls src="${pyUrl}/files/${p.aud_file}" style="width:100%; height:34px; margin-top:8px;"></audio></div>`;
             });
-            html += `<div style="margin-top:12px;"><video class="anime-player" src="${videoUrl}" controls playsinline></video><a class="dl-link" href="${videoUrl}" download="NOVA-S0${ep.season}E0${ep.episode}.mp4">HD MP4 herunterladen</a></div>`;
-
             memory.push(marker);
             chats[currentChatName].push({ role: 'ai', content: html, isHtml: true, learned: marker });
             added++;
@@ -604,12 +601,12 @@
         if (added > 0) {
           localStorage.setItem('nova_memory', JSON.stringify(memory));
           saveChats(); renderChat();
-          writeAnimeLog(`✅ ${added} neue Folge(n) in deinen Workspace geladen!`);
+          writeAnimeLog(`✅ ${added} neue Webtoon-Kapitel in deinen Workspace geladen!`);
         }
       } catch (e) { writeAnimeLog("Fehler: " + e.message); }
     }
-    function writeAnimeLog(msg) { const box = document.getElementById('animeLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
 
+    
     async function generateSeasonArc() {
       const concept = document.getElementById('seasonConcept').value.trim();
       const epCount = document.getElementById('seasonEpCount').value;
@@ -685,27 +682,27 @@
             const statRes = await fetch(`${pyUrl}/status/${jobId}`);
             const stat = await statRes.json();
             if (stat.status === 'running') writeAnimeLog(stat.step);
-            else if (stat.status === 'done') {
+                        else if (stat.status === 'done') {
               done = true;
-              const videoUrl = `${pyUrl}/files/${stat.video_file}`;
               const script = stat.script;
-
-              let htmlOutput = `<strong>🎬 STAFFEL ${sNum} • FOLGE ${eNum}: ${escapeHtml(script.titel)} (HD MP4)</strong><br><br>`;
-              script.szenen.forEach(s => {
-                htmlOutput += `<div class="scene-card"><div class="scene-title">Szene ${s.nr} • ${escapeHtml(s.sprecher)}</div><div>„${escapeHtml(s.dialog)}“</div></div>`;
+              let htmlOutput = `<strong>📖 WEBTOON • STAFFEL ${sNum} KAPITEL ${eNum}: ${escapeHtml(script.titel)}</strong><br>`;
+              if (stat.cover_file) htmlOutput += `<img class="anime-player" src="${pyUrl}/files/${stat.cover_file}">`;
+              stat.panels.forEach(p => {
+                htmlOutput += `<div class="scene-card" style="${p.kampf ? 'border-color:var(--gold);' : ''}"><div class="scene-title">Panel ${p.nr} • ${escapeHtml(p.sprecher)}</div><img class="anime-player" src="${pyUrl}/files/${p.img_file}"><div style="margin-top:8px; font-weight:600;">„${escapeHtml(p.dialog)}“</div><audio controls src="${pyUrl}/files/${p.aud_file}" style="width:100%; height:34px; margin-top:8px;"></audio></div>`;
               });
-              htmlOutput += `<div style="margin-top:14px;"><strong>Master-Episode (inkl. Opening & Stimmen):</strong><video class="anime-player" src="${videoUrl}" controls playsinline></video><a class="dl-link" href="${videoUrl}" download="NOVA-S0${sNum}E0${eNum}.mp4">HD MP4 herunterladen</a></div>`;
 
               const memNote = `S0${sNum}E0${eNum}: ${script.titel}`;
               if (!memory.includes(memNote)) { memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory)); }
 
-              chats[currentChatName].push({ role: 'user', content: `🎬 Produktion S0${sNum}E0${eNum}: ${idea}` });
+              chats[currentChatName].push({ role: 'user', content: `📖 Kapitel S0${sNum}E0${eNum}: ${idea}` });
               chats[currentChatName].push({ role: 'ai', content: htmlOutput, isHtml: true, learned: memNote });
               saveChats(); renderChat();
 
               document.getElementById('episodeNum').value = eNum + 1;
-              writeAnimeLog("✅ HD MP4-Episode fertig! Im Workspace eingefügt.");
+              writeAnimeLog("✅ Webtoon-Kapitel fertig! Im Workspace eingefügt.");
               setTimeout(() => closeModal('animeModal'), 1200);
+            }
+
             } else if (stat.status === 'error') throw new Error(stat.error);
           } catch (pollErr) {}
         }
