@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#04060b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>NOVA STUDIO 6.5 — 24/7 Engine</title>
+  <title>NOVA STUDIO 6.5 — Webtoon & Audio Engine</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
@@ -32,7 +32,7 @@
     .ws-pill { background: var(--glass-card); color: var(--text-sub); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
     .ws-pill.del { color: #fb7185; border-color: rgba(244, 63, 94, 0.22); }
     #chatContainer { flex: 1; overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
-    .msg-row { display: flex; flex-direction: column; max-width: 88%; }
+    .msg-row { display: flex; flex-direction: column; max-width: 90%; }
     .msg-row.user { align-self: flex-end; align-items: flex-end; }
     .msg-row.ai { align-self: flex-start; align-items: flex-start; }
     .bubble { padding: 13px 16px; border-radius: 16px; line-height: 1.55; font-size: 0.93rem; white-space: pre-wrap; word-wrap: break-word; }
@@ -48,7 +48,7 @@
     @keyframes pulse { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1.15); } }
     .scene-card { background: rgba(4, 6, 11, 0.88); border: 1px solid var(--gold-border); border-radius: 12px; padding: 12px; margin-top: 10px; }
     .scene-title { font-weight: 700; color: var(--gold); font-size: 0.78rem; text-transform: uppercase; margin-bottom: 6px; }
-    .anime-player { width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid var(--cyan-border); display: block; }
+    .anime-player { width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid var(--cyan-border); display: block; }
     .dl-link { display: inline-block; margin-top: 10px; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; text-decoration: none; }
     .studio-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: #04060b; padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
     .tab-btn { flex: 1; background: transparent; border: none; color: var(--text-sub); padding: 8px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
@@ -102,10 +102,10 @@
       <span class="brand-tag">ENGINE 6.5</span>
     </div>
     <div class="h-group">
-      <button class="glass-btn gold-accent" onclick="openModal('animeModal')" title="Serien & Charaktere">
+      <button class="glass-btn gold-accent" onclick="openModal('animeModal')" title="Webtoon & Charaktere">
         <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
       </button>
-      <button class="glass-btn" onclick="openModal('autoModal')" title="Wissens-Agent">
+      <button class="glass-btn" onclick="openModal('autoModal')" title="24/7 Server-Agent">
         <span id="autoDot" class="auto-indicator"></span>
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -168,11 +168,11 @@
   <div id="animeModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h2>NOVA 24/7 Anime Studio</h2>
+        <h2>NOVA Webtoon & Audio Studio</h2>
         <button class="glass-btn" onclick="closeModal('animeModal')">✕</button>
       </div>
       <div class="studio-tabs">
-        <button id="tabBtnEpisode" class="tab-btn active" onclick="switchStudioTab('episode')">🎬 Folge (HD)</button>
+        <button id="tabBtnEpisode" class="tab-btn active" onclick="switchStudioTab('episode')">📖 Kapitel</button>
         <button id="tabBtnSeason" class="tab-btn" onclick="switchStudioTab('season')">📚 Staffeln</button>
         <button id="tabBtnChars" class="tab-btn" onclick="switchStudioTab('chars')">🧬 Charaktere</button>
       </div>
@@ -181,44 +181,44 @@
         <select id="activeCharSelect" class="modal-select"></select>
         <div style="display:flex; gap:8px;">
           <div style="flex:1;"><label>Staffel</label><input type="number" id="seasonNum" value="1" min="1"></div>
-          <div style="flex:1;"><label>Folge</label><input type="number" id="episodeNum" value="1" min="1"></div>
+          <div style="flex:1;"><label>Kapitel</label><input type="number" id="episodeNum" value="1" min="1"></div>
         </div>
-        <label>Handlung der Folge</label>
-        <textarea id="animePrompt" rows="3" placeholder="Handlung dieser Episode beschreiben..."></textarea>
+        <label>Handlung des Kapitels</label>
+        <textarea id="animePrompt" rows="3" placeholder="Handlung dieses Kapitels beschreiben..."></textarea>
         <div style="display:flex; gap:8px;">
           <div style="flex:1;">
-            <label>Szenen-Anzahl</label>
+            <label>Panel-Anzahl</label>
             <select id="sceneCount" class="modal-select">
-              <option value="4" selected>4 Szenen (Schnell & Stabil)</option>
-              <option value="6">6 Szenen (Erweitert)</option>
+              <option value="4" selected>4 Panels (Schnell & Stabil)</option>
+              <option value="6">6 Panels (Erweitert)</option>
             </select>
           </div>
           <div style="flex:1;">
             <label>Visueller Stil</label>
             <select id="animeStyle" class="modal-select">
-              <option value="shonen battle anime style, baki and dragon ball z inspired, dramatic lighting, 8k masterpiece">Shonen Action</option>
-              <option value="dark fantasy anime style, cinematic shadows, high contrast, 8k masterpiece">Dark Fantasy</option>
-              <option value="cyberpunk anime style, neon lights, futuristic, 8k ultra sharp">Cyberpunk</option>
+              <option value="solo leveling and baki 2d anime panel">Solo Leveling & Baki</option>
+              <option value="one piece dynamic 2d anime style">One Piece Action</option>
+              <option value="dark fantasy 2d anime keyframe">Dark Fantasy</option>
             </select>
           </div>
         </div>
-        <button id="generateAnimeBtn" class="btn-primary btn-gold" onclick="startAnimeProduction()">HD MP4 Episode & Opening rendern</button>
+        <button id="generateAnimeBtn" class="btn-primary btn-gold" onclick="startAnimeProduction()">Webtoon-Kapitel & Stimmen erstellen</button>
         <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
-          <label>🌙 24/7 Nacht-Autopilot (Eigenständige Folgen)</label>
+          <label>🌙 24/7 Nacht-Autopilot (Eigenständige Kapitel)</label>
           <div class="btn-row">
-            <button class="btn-sec" style="border-color:var(--gold-border); color:var(--gold);" onclick="startNightAutopilot()">🌙 Über Nacht starten (5 Folgen)</button>
-            <button class="btn-sec" onclick="syncNightEpisodes()">📥 Fertige Folgen abrufen</button>
+            <button class="btn-sec" style="border-color:var(--gold-border); color:var(--gold);" onclick="startNightAutopilot()">🌙 Über Nacht starten (5 Kapitel)</button>
+            <button class="btn-sec" onclick="syncNightEpisodes()">📥 Fertige Kapitel abrufen</button>
           </div>
         </div>
       </div>
       <div id="paneSeason" class="tab-pane">
         <label>Serien-Titel & Grundidee</label>
         <textarea id="seasonConcept" rows="3" placeholder="z.B. Die Chroniken von Gōki-En..."></textarea>
-        <label>Anzahl Episoden in dieser Staffel</label>
+        <label>Anzahl Kapitel in dieser Staffel</label>
         <select id="seasonEpCount" class="modal-select">
-          <option value="4">4 Folgen (Mini-Arc)</option>
-          <option value="6" selected>6 Folgen (Standard-Staffel)</option>
-          <option value="10">10 Folgen (Große Staffel)</option>
+          <option value="4">4 Kapitel (Mini-Arc)</option>
+          <option value="6" selected>6 Kapitel (Standard-Staffel)</option>
+          <option value="10">10 Kapitel (Große Staffel)</option>
         </select>
         <button id="planSeasonBtn" class="btn-primary btn-gold" onclick="generateSeasonArc()">Komplette Staffel planen</button>
       </div>
@@ -228,7 +228,7 @@
         <label>Referenzbild hochladen</label>
         <input type="file" id="charImageFile" accept="image/*" style="font-size:0.8rem; color:var(--text-sub);">
         <label>Aussehen & Besonderheiten</label>
-        <textarea id="charDescInput" rows="3" placeholder="Durchtrainierter Mensch mit Narben, Albino-Silberrücken-Raserei, Zigarre..."></textarea>
+        <textarea id="charDescInput" rows="3" placeholder="Durchtrainierter Kämpfer mit Narben, Silberrücken-Raserei, gold-gelbe Blitz-Aura, ohne Zigarre..."></textarea>
         <div class="btn-row">
           <button class="btn-sec" style="border-color:var(--cyan-border); color:var(--cyan);" onclick="refineCharacterWithAI()">✨ Mit KI verfeinern</button>
           <button class="btn-sec" style="background:var(--gold); color:#04060b; border:none;" onclick="saveCharacterProfile()">Speichern</button>
@@ -236,23 +236,22 @@
         <label>Gespeicherte Charaktere</label>
         <div id="charVaultList"></div>
       </div>
-      <div class="log-box" id="animeLog">> Verbunden mit 24/7 Render-Engine...</div>
+      <div class="log-box" id="animeLog">> Verbunden mit 24/7 Webtoon-Engine...</div>
     </div>
   </div>
 
   <div id="autoModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h2>Autonomer Wissens-Agent</h2>
+        <h2>24/7 Server-Agent & Code-Labor</h2>
         <button class="glass-btn" onclick="closeModal('autoModal')">✕</button>
       </div>
-      <p style="font-size:0.82rem; color:var(--text-sub); margin-top:0;">Erarbeitet alle 60 Sekunden selbstständig neue Wissensbausteine.</p>
+      <p style="font-size:0.82rem; color:var(--text-sub); margin-top:0;">Arbeitet rund um die Uhr auf dem Server weiter, auch wenn die App geschlossen ist.</p>
       <label>Fokus-Fachgebiet</label>
-      <input type="text" id="autoTopic" placeholder="z.B. Anime-Storytelling, Gōki-En Machtstufen">
-         <button class="btn-sec" onclick="loadCodeUpgradesToChat()">🧬 Code-Upgrades in Chat laden</button>
-
-      <button id="autoToggleBtn" class="btn-primary" onclick="toggleAutopilot()">Agent aktivieren</button>
-    <div class="log-box" id="autoLog">> System im Standby...</div>
+      <input type="text" id="autoTopic" placeholder="z.B. Gōki-En Machtstufen & Effekte">
+      <button id="autoToggleBtn" class="btn-primary" onclick="toggleAutopilot()">24/7 Server-Agent aktivieren</button>
+      <button class="btn-sec" style="width:100%; margin-top:8px;" onclick="loadCodeUpgradesToChat()">🧬 Code-Upgrades in Chat laden</button>
+      <div class="log-box" id="autoLog">> System im Standby...</div>
     </div>
   </div>
   <script>
@@ -268,7 +267,6 @@
     if (!chats[currentChatName]) currentChatName = Object.keys(chats)[0] || 'Haupt-Workspace';
 
     let webSearchActive = false;
-    let autoInterval = null;
     let recognition = null;
 
     let savedUrl = localStorage.getItem('nova_url') || defaultApiUrl;
@@ -324,14 +322,14 @@
       const name = prompt("Name für den neuen Workspace:");
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
-      if (!chats[cleanName]) chats[cleanName] = new Array();
+      if (!chats[cleanName]) chats[cleanName] = [];
       currentChatName = cleanName;
       saveChats(); renderChatSelector(); renderChat();
     }
 
     function deleteCurrentChat() {
       const keys = Object.keys(chats);
-      if (keys.length <= 1) { chats[currentChatName] = new Array(); }
+      if (keys.length <= 1) { chats[currentChatName] = []; }
       else if (confirm(`Workspace "${currentChatName}" wirklich entfernen?`)) { delete chats[currentChatName]; currentChatName = Object.keys(chats)[0]; }
       saveChats(); renderChatSelector(); renderChat();
     }
@@ -354,7 +352,7 @@
       if (memory.length < 4) { alert("Mindestens 4 Einträge nötig."); return; }
       if (!localStorage.getItem('nova_key')) return;
       try {
-        const compressed = await callLLM([{ role: 'user', content: `Fasse diese gespeicherten Wissenseinträge ohne Informationsverlust zu maximal 5 kompakten Stichpunkten (jeweils 1 Zeile) zusammen:\n${memory.join('\n')}` }], false);
+        const compressed = await callLLM([{ role: 'user', content: `Fasse diese gespeicherten Wissenseinträge zu maximal 5 kompakten Stichpunkten zusammen:\n${memory.join('\n')}` }], false);
         const lines = compressed.split('\n').map(l => l.replace(/^[-*•\d.]+\s*/, '').trim()).filter(Boolean);
         if (lines.length > 0) { memory = lines; localStorage.setItem('nova_memory', JSON.stringify(memory)); renderMemory(); }
       } catch (e) { alert("Fehler: " + e.message); }
@@ -385,12 +383,8 @@
     function renderCharacters() {
       const sel = document.getElementById('activeCharSelect');
       const list = document.getElementById('charVaultList');
-      if (sel) {
-        sel.innerHTML = `<option value="-1">-- Kein fester Charakter --</option>` + characters.map((c, i) => `<option value="${i}">${escapeHtml(c.name)}</option>`).join('');
-      }
-      if (list) {
-        list.innerHTML = characters.map((c, i) => `<div class="char-card">${c.imgData ? `<img class="char-thumb" src="${c.imgData}">` : `<div class="char-thumb"></div>`}<div class="char-info"><div class="char-name">${escapeHtml(c.name)}</div><div class="char-desc">${escapeHtml(c.desc)}</div></div><button class="mem-del" onclick="deleteCharacter(${i})">✕</button></div>`).join('');
-      }
+      if (sel) sel.innerHTML = `<option value="-1">-- Kein fester Charakter --</option>` + characters.map((c, i) => `<option value="${i}">${escapeHtml(c.name)}</option>`).join('');
+      if (list) list.innerHTML = characters.map((c, i) => `<div class="char-card">${c.imgData ? `<img class="char-thumb" src="${c.imgData}">` : `<div class="char-thumb"></div>`}<div class="char-info"><div class="char-name">${escapeHtml(c.name)}</div><div class="char-desc">${escapeHtml(c.desc)}</div></div><button class="mem-del" onclick="deleteCharacter(${i})">✕</button></div>`).join('');
     }
 
     function deleteCharacter(idx) { characters.splice(idx, 1); localStorage.setItem('nova_characters', JSON.stringify(characters)); renderCharacters(); }
@@ -402,7 +396,7 @@
       if (!localStorage.getItem('nova_key')) { openModal('settingsModal'); return; }
       writeAnimeLog(`Perfektioniere Charakter-Design für ${name}...`);
       try {
-        const prompt = `Du bist ein japanischer Anime-Character-Designer. Optimiere und verfeinere dieses Charakter-Konzept für "${name}" für konsistente Anime-Szenen (max. 4 Sätze, inklusive englischer Schlüsselbegriffe für den Bildstil): "${desc}"`;
+        const prompt = `Optimiere dieses Anime-Charakter-Konzept für "${name}" (max. 4 Sätze): "${desc}"`;
         const improved = await callLLM([{ role: 'user', content: prompt }], false);
         document.getElementById('charDescInput').value = improved.trim();
         writeAnimeLog(`Charakter-Profil für ${name} perfektioniert!`);
@@ -414,7 +408,6 @@
       const desc = document.getElementById('charDescInput').value.trim();
       const fileInp = document.getElementById('charImageFile');
       if (!name || !desc) { alert("Bitte Name und Beschreibung ausfüllen!"); return; }
-
       const finishSave = (imgBase64) => {
         characters.push({ name, desc, imgData: imgBase64 || null });
         try { localStorage.setItem('nova_characters', JSON.stringify(characters)); }
@@ -425,16 +418,14 @@
         renderCharacters();
         writeAnimeLog(`Charakter "${name}" gespeichert!`);
       };
-
       if (fileInp.files && fileInp.files[0]) {
         const reader = new FileReader();
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
             const c = document.createElement('canvas');
-            const maxW = 320;
-            const scale = maxW / img.width;
-            c.width = maxW; c.height = img.height * scale;
+            const scale = 320 / img.width;
+            c.width = 320; c.height = img.height * scale;
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
             finishSave(c.toDataURL('image/jpeg', 0.75));
           };
@@ -443,7 +434,6 @@
         reader.readAsDataURL(fileInp.files[0]);
       } else { finishSave(null); }
     }
-
     function speakText(idx) {
       window.speechSynthesis.cancel();
       const msg = chats[currentChatName][idx];
@@ -465,13 +455,13 @@
     }
 
     function toggleWebSearch() { webSearchActive = !webSearchActive; document.getElementById('webBtn').classList.toggle('active', webSearchActive); }
-    function escapeHtml(str) { return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     function renderChat() {
       const box = document.getElementById('chatContainer');
-      const history = chats[currentChatName] || new Array();
+      const history = chats[currentChatName] || [];
       if (history.length === 0) {
-        box.innerHTML = `<div class="msg-row ai"><div class="bubble"><strong>NOVA ENGINE 6.5</strong> verbunden mit deinem 24/7 Cloud-Server.\n\n• 🌙 24/7 Nacht-Autopilot & ausfallsicherer Hintergrund-Chat\n• 🎬 HD MP4-Episoden mit Opening & Charakter-Stimmen\n• 🧬 Charaktere & Staffeln dauerhaft verwalten</div></div>`;
+        box.innerHTML = `<div class="msg-row ai"><div class="bubble"><strong>NOVA WEBTOON & AUDIO STUDIO 6.5</strong> bereit.\n\n• 📖 Gestochen scharfe 2D-Anime-Panels (Solo-Leveling-Stil)\n• 🎙️ Natürliche deutsche Synchronstimmen unter jedem Panel\n• 🌙 24/7 Nacht-Autopilot & autonomes Server-Gehirn</div></div>`;
         return;
       }
       box.innerHTML = history.map((m, idx) => `<div class="msg-row ${m.role === 'user' ? 'user' : 'ai'}"><div class="bubble">${m.isHtml ? m.content : escapeHtml(m.content)}</div>${m.role === 'ai' ? `<div class="msg-meta"><button class="meta-btn" onclick="speakText(${idx})">Audio</button>${m.learned ? `<span class="learned-pill">Gespeichert: ${m.learned}</span>` : ''}</div>` : ''}</div>`).join('');
@@ -554,7 +544,7 @@
 
     async function startNightAutopilot() {
       const charIdx = parseInt(document.getElementById('activeCharSelect').value);
-      const selectedChar = charIdx >= 0 ? characters[charIdx] : { name: "Gōki-En", desc: "Durchtrainierter vernarbter Kämpfer mit Albino-Silberrücken-Berserkerform, blauer Blitz-Aura und Zigarre" };
+      const selectedChar = charIdx >= 0 ? characters[charIdx] : { name: "Gōki-En", desc: "Durchtrainierter vernarbter Kämpfer mit silbergrauer Silberrücken-Berserkerform, gold-gelber Blitz-Aura, ohne Zigarre" };
       const groqKey = localStorage.getItem('nova_key');
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       if (!groqKey) { closeModal('animeModal'); openModal('settingsModal'); return; }
@@ -572,9 +562,10 @@
             max_episodes: 5
           })
         });
-        writeAnimeLog("🌙 Nacht-Autopilot aktiv! Du kannst das Handy jetzt weglegen. Tippe morgens auf 'Fertige Folgen abrufen'.");
+        writeAnimeLog("🌙 Nacht-Autopilot aktiv! Tippe später auf 'Fertige Kapitel abrufen'.");
       } catch (e) { writeAnimeLog("Fehler: " + e.message); }
     }
+
     async function syncNightEpisodes() {
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       writeAnimeLog("Prüfe fertige Webtoon-Kapitel vom Server...");
@@ -605,8 +596,8 @@
         }
       } catch (e) { writeAnimeLog("Fehler: " + e.message); }
     }
+    function writeAnimeLog(msg) { const box = document.getElementById('animeLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
 
-    
     async function generateSeasonArc() {
       const concept = document.getElementById('seasonConcept').value.trim();
       const epCount = document.getElementById('seasonEpCount').value;
@@ -615,14 +606,14 @@
       if (!localStorage.getItem('nova_key')) { closeModal('animeModal'); openModal('settingsModal'); return; }
 
       btn.disabled = true; btn.innerText = "Plane Staffel...";
-      writeAnimeLog(`Entwerfe Staffel-Konzept (${epCount} Folgen)...`);
+      writeAnimeLog(`Entwerfe Staffel-Konzept (${epCount} Kapitel)...`);
       try {
         const charContext = characters.map(c => `${c.name}: ${c.desc}`).join(' | ');
-        const prompt = `Du bist ein japanischer Anime-Showrunner. Erstelle einen Staffel-Plan mit ${epCount} Episoden (Stil: Solo Leveling, Baki & One Piece) für: "${concept}". Charaktere: ${charContext}. Gib für jede Folge Titel, 3 Haupt-Akte und Cliffhanger auf Deutsch an.`;
+        const prompt = `Erstelle einen Staffel-Plan mit ${epCount} Kapiteln (Stil: Solo Leveling, Baki & One Piece) für: "${concept}". Charaktere: ${charContext}. Gib Titel, 3 Haupt-Akte und Cliffhanger auf Deutsch an.`;
         const plan = await callLLM([{ role: 'user', content: prompt }], false);
-        const memNote = `Staffel-Plan (${epCount} Folgen)`;
+        const memNote = `Staffel-Plan (${epCount} Kapitel)`;
         memory.push(memNote); localStorage.setItem('nova_memory', JSON.stringify(memory));
-        chats[currentChatName].push({ role: 'user', content: `📚 Staffel-Planung (${epCount} Folgen): ${concept}` });
+        chats[currentChatName].push({ role: 'user', content: `📚 Staffel-Planung (${epCount} Kapitel): ${concept}` });
         chats[currentChatName].push({ role: 'ai', content: plan, learned: memNote });
         saveChats(); renderChat();
         writeAnimeLog("Staffel-Plan im Workspace gespeichert!");
@@ -642,15 +633,15 @@
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       const btn = document.getElementById('generateAnimeBtn');
 
-      if (!idea) { alert("Bitte Handlung der Folge eingeben!"); return; }
+      if (!idea) { alert("Bitte Handlung des Kapitels eingeben!"); return; }
       if (!groqKey) { closeModal('animeModal'); openModal('settingsModal'); return; }
 
       const selectedChar = charIdx >= 0 ? characters[charIdx] : null;
-      btn.disabled = true; btn.innerText = "24/7 Server rendert HD MP4...";
+      btn.disabled = true; btn.innerText = "24/7 Server zeichnet Webtoon...";
       document.getElementById('animeLog').innerHTML = `> Sende Auftrag an ${pyUrl}...`;
 
       try {
-                let awake = false;
+        let awake = false;
         while (!awake) {
           try {
             const ping = await fetch(`${pyUrl}/`);
@@ -673,7 +664,7 @@
         });
         const startData = await startRes.json();
         const jobId = startData.job_id;
-        writeAnimeLog(`Auftrag gestartet (ID: ${jobId}). Server arbeitet im Hintergrund...`);
+        writeAnimeLog(`Auftrag gestartet (ID: ${jobId}). Zeichne Panels & Stimmen...`);
 
         let done = false;
         while (!done) {
@@ -682,7 +673,7 @@
             const statRes = await fetch(`${pyUrl}/status/${jobId}`);
             const stat = await statRes.json();
             if (stat.status === 'running') writeAnimeLog(stat.step);
-                        else if (stat.status === 'done') {
+            else if (stat.status === 'done') {
               done = true;
               const script = stat.script;
               let htmlOutput = `<strong>📖 WEBTOON • STAFFEL ${sNum} KAPITEL ${eNum}: ${escapeHtml(script.titel)}</strong><br>`;
@@ -701,33 +692,25 @@
               document.getElementById('episodeNum').value = eNum + 1;
               writeAnimeLog("✅ Webtoon-Kapitel fertig! Im Workspace eingefügt.");
               setTimeout(() => closeModal('animeModal'), 1200);
-            }
-
             } else if (stat.status === 'error') throw new Error(stat.error);
           } catch (pollErr) {}
         }
       } catch (err) { writeAnimeLog("Fehler: " + err.message); }
-      finally { btn.disabled = false; btn.innerText = "HD MP4 Episode & Opening rendern"; }
+      finally { btn.disabled = false; btn.innerText = "Webtoon-Kapitel & Stimmen erstellen"; }
     }
-
     function writeLog(msg) { const box = document.getElementById('autoLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
 
-    
     async function toggleAutopilot() {
       const btn = document.getElementById('autoToggleBtn');
       const dot = document.getElementById('autoDot');
       const topic = document.getElementById('autoTopic').value.trim();
       const groqKey = localStorage.getItem('nova_key');
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
-
       if (!groqKey) { closeModal('autoModal'); openModal('settingsModal'); return; }
 
       if (btn.dataset.running === 'true') {
         await fetch(`${pyUrl}/brain/stop`, { method: 'POST' });
-        btn.dataset.running = 'false';
-        btn.innerText = '24/7 Server-Agent aktivieren';
-        btn.classList.remove('btn-danger');
-        dot.classList.remove('active');
+        btn.dataset.running = 'false'; btn.innerText = '24/7 Server-Agent aktivieren'; btn.classList.remove('btn-danger'); dot.classList.remove('active');
         writeLog('24/7 Server-Agent gestoppt.');
       } else {
         if (!topic) { alert('Bitte Fachgebiet eingeben!'); return; }
@@ -738,29 +721,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ groq_key: groqKey, topic: topic })
         });
-        btn.dataset.running = 'true';
-        btn.innerText = '24/7 Server-Agent stoppen';
-        btn.classList.add('btn-danger');
-        dot.classList.add('active');
+        btn.dataset.running = 'true'; btn.innerText = '24/7 Server-Agent stoppen'; btn.classList.add('btn-danger'); dot.classList.add('active');
         writeLog('✅ Läuft jetzt 24/7 auf dem Server – du kannst die App schließen!');
         syncServerBrain();
       }
     }
-
     async function syncServerBrain() {
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       try {
         const res = await fetch(`${pyUrl}/brain/sync`);
         const data = await res.json();
         let added = 0;
-        data.wissen.forEach(w => {
-          if (!memory.includes(w)) { memory.push(w); added++; }
-        });
-        if (added > 0) {
-          localStorage.setItem('nova_memory', JSON.stringify(memory));
-          renderMemory();
-          writeLog(`📥 ${added} neue Wissensbausteine vom Server synchronisiert!`);
-        }
+        data.wissen.forEach(w => { if (!memory.includes(w)) { memory.push(w); added++; } });
+        if (added > 0) { localStorage.setItem('nova_memory', JSON.stringify(memory)); renderMemory(); writeLog(`📥 ${added} neue Wissensbausteine synchronisiert!`); }
         if (data.code_upgrades && data.code_upgrades.length > 0) {
           const latest = data.code_upgrades[data.code_upgrades.length - 1];
           writeLog(`🧬 Neues Auto-Code-Upgrade (${latest.zeit}): ${latest.titel}`);
@@ -768,30 +741,21 @@
       } catch (e) {}
     }
 
-    setInterval(syncServerBrain, 30000);
     async function loadCodeUpgradesToChat() {
       const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       writeLog('Lade selbstgeschriebene Code-Upgrades vom Server...');
       try {
         const res = await fetch(`${pyUrl}/brain/sync`);
         const data = await res.json();
-        if (!data.code_upgrades || data.code_upgrades.length === 0) {
-          writeLog('Noch keine Code-Upgrades vorhanden – lass den Agenten kurz arbeiten.');
-          return;
-        }
+        if (!data.code_upgrades || data.code_upgrades.length === 0) { writeLog('Noch keine Code-Upgrades vorhanden.'); return; }
         let msg = `🧬 AUTO-CODE-UPGRADES VOM 24/7-SERVER (${data.code_upgrades.length} Entwürfe)\n\n`;
-        data.code_upgrades.forEach((u, idx) => {
-          msg += `${idx + 1}. ${u.titel} (${u.zeit})\n${u.code}\n\n`;
-        });
+        data.code_upgrades.forEach((u, idx) => { msg += `${idx + 1}. ${u.titel} (${u.zeit})\n${u.code}\n\n`; });
         chats[currentChatName].push({ role: 'ai', content: msg });
-        saveChats();
-        renderChat();
-        closeModal('autoModal');
-      } catch (e) {
-        writeLog('Fehler beim Laden: ' + e.message);
-      }
+        saveChats(); renderChat(); closeModal('autoModal');
+      } catch (e) { writeLog('Fehler beim Laden: ' + e.message); }
     }
 
+    setInterval(syncServerBrain, 30000);
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
 </body>
