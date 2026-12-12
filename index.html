@@ -772,6 +772,28 @@
     }
 
     setInterval(syncServerBrain, 30000);
+    async function loadCodeUpgradesToChat() {
+      const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
+      writeLog('Lade selbstgeschriebene Code-Upgrades vom Server...');
+      try {
+        const res = await fetch(`${pyUrl}/brain/sync`);
+        const data = await res.json();
+        if (!data.code_upgrades || data.code_upgrades.length === 0) {
+          writeLog('Noch keine Code-Upgrades vorhanden – lass den Agenten kurz arbeiten.');
+          return;
+        }
+        let msg = `🧬 AUTO-CODE-UPGRADES VOM 24/7-SERVER (${data.code_upgrades.length} Entwürfe)\n\n`;
+        data.code_upgrades.forEach((u, idx) => {
+          msg += `${idx + 1}. ${u.titel} (${u.zeit})\n${u.code}\n\n`;
+        });
+        chats[currentChatName].push({ role: 'ai', content: msg });
+        saveChats();
+        renderChat();
+        closeModal('autoModal');
+      } catch (e) {
+        writeLog('Fehler beim Laden: ' + e.message);
+      }
+    }
 
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
