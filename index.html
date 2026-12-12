@@ -713,27 +713,63 @@
 
     function writeLog(msg) { const box = document.getElementById('autoLog'); box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`; box.scrollTop = box.scrollHeight; }
 
-    function toggleAutopilot() {
-      const btn = document.getElementById('autoToggleBtn'); const dot = document.getElementById('autoDot'); const topic = document.getElementById('autoTopic').value.trim();
-      if (!localStorage.getItem('nova_key')) { closeModal('autoModal'); openModal('settingsModal'); return; }
-      if (autoInterval) { clearInterval(autoInterval); autoInterval = null; btn.innerText = 'Agent aktivieren'; btn.classList.remove('btn-danger'); dot.classList.remove('active'); writeLog('Agent pausiert.'); }
-      else {
+    
+    async function toggleAutopilot() {
+      const btn = document.getElementById('autoToggleBtn');
+      const dot = document.getElementById('autoDot');
+      const topic = document.getElementById('autoTopic').value.trim();
+      const groqKey = localStorage.getItem('nova_key');
+      const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
+
+      if (!groqKey) { closeModal('autoModal'); openModal('settingsModal'); return; }
+
+      if (btn.dataset.running === 'true') {
+        await fetch(`${pyUrl}/brain/stop`, { method: 'POST' });
+        btn.dataset.running = 'false';
+        btn.innerText = '24/7 Server-Agent aktivieren';
+        btn.classList.remove('btn-danger');
+        dot.classList.remove('active');
+        writeLog('24/7 Server-Agent gestoppt.');
+      } else {
         if (!topic) { alert('Bitte Fachgebiet eingeben!'); return; }
-        localStorage.setItem('nova_auto_topic', topic); btn.innerText = 'Agent stoppen'; btn.classList.add('btn-danger'); dot.classList.add('active');
-        writeLog(`Agent aktiv: ${topic}`); runAutoCycle(); autoInterval = setInterval(runAutoCycle, 60000);
+        localStorage.setItem('nova_auto_topic', topic);
+        writeLog('Starte 24/7 Gehirn auf Render-Server...');
+        await fetch(`${pyUrl}/brain/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ groq_key: groqKey, topic: topic })
+        });
+        btn.dataset.running = 'true';
+        btn.innerText = '24/7 Server-Agent stoppen';
+        btn.classList.add('btn-danger');
+        dot.classList.add('active');
+        writeLog('✅ Läuft jetzt 24/7 auf dem Server – du kannst die App schließen!');
+        syncServerBrain();
       }
     }
 
-    async function runAutoCycle() {
-      const topic = document.getElementById('autoTopic').value.trim();
-      writeLog('Analysiere Wissensbaustein...');
+    async function syncServerBrain() {
+      const pyUrl = (localStorage.getItem('nova_py_server') || defaultPyServer).trim().replace(/\/$/, '');
       try {
-        const known = memory.slice(-15).join(' | ');
-        const result = await callLLM([{ role: 'user', content: `Du bist eine selbstlernende KI. Auftrag: "${topic}". Bisher gelernt: ${known || 'Nichts'}. Erarbeite JETZT einen neuen Wissensbaustein (max. 2 Sätze). Format: [Thema]: Wissensbaustein` }], false);
-        memory.push(result.trim()); localStorage.setItem('nova_memory', JSON.stringify(memory)); renderMemory();
-        writeLog(`Gespeichert: ${result.trim().substring(0, 50)}...`);
-      } catch (e) { writeLog('Fehler: ' + e.message); }
+        const res = await fetch(`${pyUrl}/brain/sync`);
+        const data = await res.json();
+        let added = 0;
+        data.wissen.forEach(w => {
+          if (!memory.includes(w)) { memory.push(w); added++; }
+        });
+        if (added > 0) {
+          localStorage.setItem('nova_memory', JSON.stringify(memory));
+          renderMemory();
+          writeLog(`📥 ${added} neue Wissensbausteine vom Server synchronisiert!`);
+        }
+        if (data.code_upgrades && data.code_upgrades.length > 0) {
+          const latest = data.code_upgrades[data.code_upgrades.length - 1];
+          writeLog(`🧬 Neues Auto-Code-Upgrade (${latest.zeit}): ${latest.titel}`);
+        }
+      } catch (e) {}
     }
+
+    setInterval(syncServerBrain, 30000);
 
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
